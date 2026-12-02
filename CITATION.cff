@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset, please cite it as below."
+title: "energy-optimal-uav: Experimentally calibrated energy models and energy-optimal trajectory planning for multirotor UAVs"
+type: software
+authors:
+  - family-names: "Heo"
+    given-names: "Joey"
+    affiliation: "Olin College of Engineering"
+version: "0.1.0"
+date-released: "2026-12-01"
+license: MIT
+keywords:
+  - multirotor
+  - UAV
+  - energy model
+  - trajectory optimization
+  - system identification
+  - MATLAB
+  - Simulink

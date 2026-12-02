@@ -1,0 +1,1173 @@
+# Uncertainty-, wind-, and battery-aware multirotor planning: structured literature DB
+# Compiled 2026-12-01. Evidence tags in every substantive field:
+#   [full text] = read in the PDF; [abstract] = publisher/OpenAlex/Semantic Scholar/arXiv abstract;
+#   [publisher page] = Crossref/publisher metadata only; NOT VERIFIED = not confirmed from any of these.
+# doi_resolved: true = DOI resolved via api.crossref.org/works/{DOI} on verified_on date.
+# arXiv preprints: Crossref does not register arXiv DataCite DOIs; metadata verified on arxiv.org abstract page instead.
+# Contribution codes: C1 calibrated electrical-energy model; C2 fidelity-vs-savings analysis;
+#   C3 uncertainty-aware optimizer + mission risk; C4 open benchmark/dataset.
+
+# ---------------------------------------------------------------------------
+# A. Closest competitors to C3 (probabilistic energy / battery-reserve risk for UAVs)
+# ---------------------------------------------------------------------------
+- id: choudhry2021cvar
+  title: "CVaR-based Flight Energy Risk Assessment for Multirotor UAVs using a Deep Energy Model"
+  authors: "Arnav Choudhry; Brady Moon; Jay Patrikar; Constantine Samaras; Sebastian Scherer"
+  year: 2021
+  venue: "2021 IEEE International Conference on Robotics and Automation (ICRA), pp. 262-268"
+  doi: "10.1109/ICRA48506.2021.9561658"
+  url: "https://doi.org/10.1109/ICRA48506.2021.9561658"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "full text (arXiv:2105.15189 PDF) + abstract", verified_on: "2026-12-01"}
+  dynamics_model: "[full text] Simulated quadrotor following a given trajectory with a controller; dynamics noise d ~ N(0, Sigma_d) added."
+  propulsion_battery_model: "[full text] Data-driven power model Q(eta) using a Temporal Convolutional Network on derived features (airspeed components, approx. angle of attack, air density, payload mass); energy = time integral of predicted power; battery represented only by usable capacity b in the risk profile (no equivalent-circuit model)."
+  optimization_formulation: "[full text] No trajectory optimization with risk. Paths come from a BIT* planner (case study 2); CVaR is computed afterwards for assessment / go-no-go and coverage maps."
+  uncertainty_treatment: "[full text] Monte Carlo forward simulation over wind inlet conditions kappa ~ N(mu, Sigma) (called epistemic; case 1 used mu = {-2.53 deg, 3.14 m/s}, Sigma = diag(28.47 deg, 1.55 m/s)) plus Dryden turbulence and dynamics noise (aleatoric). Energy distribution mapped to risk via exponential risk profile G(e,b) of remaining capacity; CVaR at nu = 0.95. The energy model's own prediction error is not sampled (deterministic Q)."
+  experimental_platform: "[full text] DJI Matrice 100 dataset (Rodrigues et al. 2021): 209 flights; split 114/38/37 train/val/test flights."
+  physical_validation: "[full text] Energy model validated on held-out real flights (power prediction). Risk/CVaR predictions NOT validated against physical outcomes; case studies are simulated over CFD urban wind fields."
+  experiments_reported: "[abstract] 29% improvement in power prediction on test flights vs a state-of-the-art analytical model; [full text] two case studies (single-mission risk; coverage area from takeoff point over 1000+ sampled goals)."
+  claimed_contributions: "[abstract] Deep TCN energy model trained on real data without regime segregation; CVaR of energy-derived risk as pre-flight metric; open code."
+  limitations: "[full text] Only a quadrotor; only delivery-style missions, no aggressive maneuvers. [inference] Risk used for assessment only, no optimizer; no model-error uncertainty; no battery ECM/voltage sag; no physical check of tail risk."
+  code_data_available: "[abstract] Yes - code at github.com/castacks/cvar-energy-risk-deep-model; dataset public (Rodrigues 2021)."
+  relevance: "high - Most direct precedent for CVaR of battery-depletion risk for multirotors using a model trained on real current/voltage data."
+  threat_to_novelty: "C3 (strong, partial): pre-empts 'CVaR of energy risk for multirotor missions with a real-data energy model'. Does not pre-empt CVaR-constrained trajectory OPTIMIZATION, GP model-error variance, battery-parameter/SOC0 uncertainty, or physical validation of reserve reliability. C1 (partial): real-data-trained power model exists (black-box, not physics-informed)."
+  notes: "C3 must be framed as optimizer + calibrated model-error + physical reliability check, and must cite this as the risk-assessment baseline. Reusing its risk-profile idea is optional; plain SOC-shortfall CVaR is simpler to interpret."
+
+- id: takemura2024perception
+  title: "Perception-and-Energy-aware Motion Planning for UAV using Learning-based Model under Heteroscedastic Uncertainty"
+  authors: "Reiya Takemura; Genya Ishigami"
+  year: 2024
+  venue: "2024 IEEE International Conference on Robotics and Automation (ICRA), pp. 10103-10109"
+  doi: "10.1109/ICRA57147.2024.10610390"
+  url: "https://doi.org/10.1109/ICRA57147.2024.10610390"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "full text (arXiv:2309.14272 PDF) + abstract", verified_on: "2026-12-01"}
+  dynamics_model: "[full text] PX4 SITL UAV model in Gazebo."
+  propulsion_battery_model: "[full text] Energy model learned from Gazebo simulated thrust-based power at constant command velocities 1-10 m/s, represented by interpolated curves (power for accel/decel, energy per unit distance vs velocity). No battery model."
+  optimization_formulation: "[full text] Online trajectory planner minimizing weighted sum of energy cost and LiDAR perception-quality cost (sampling over velocity candidates)."
+  uncertainty_treatment: "[full text] Heteroscedastic GP regression (HGPR) models LiDAR measurement uncertainty vs velocity. Energy model is deterministic; no chance constraint or risk measure on energy."
+  experimental_platform: "[full text] Gazebo + PX4 SITL photorealistic simulation only."
+  physical_validation: "[full text] None; authors state field implementation would need a higher-fidelity simulator."
+  experiments_reported: "[abstract] Simulation shows trade-off between energy efficiency and perception quality."
+  claimed_contributions: "[abstract] Perception-and-energy-aware planner using learned models; open-source code."
+  limitations: "[full text] Simulation-derived energy model; no measured battery data; uncertainty only on perception."
+  code_data_available: "[abstract] Yes - gitlab.com/ReI08/perception-energy-planner."
+  relevance: "medium - Title suggests energy uncertainty but full text shows heteroscedastic GP is for LiDAR only."
+  threat_to_novelty: "none for C3 (energy uncertainty not modeled); useful as example that heteroscedastic GP fits are practical inside a planner."
+  notes: "Good cautionary example: never infer energy-uncertainty from title."
+
+- id: quann2019chance
+  title: "Chance constrained reachability in environments with spatially varying energy costs"
+  authors: "Michael Quann; Lauro Ojeda; William Smith; Denise Rizzo; Matthew Castanier; Kira Barton"
+  year: 2019
+  venue: "Robotics and Autonomous Systems, vol. 119, pp. 1-12"
+  doi: "10.1016/j.robot.2019.05.009"
+  url: "https://doi.org/10.1016/j.robot.2019.05.009"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (Semantic Scholar)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Off-road ground robot; details NOT VERIFIED."
+  propulsion_battery_model: "[abstract] Spatial energy map learned from robot data (authors' prior GP work); battery as limited energy storage."
+  optimization_formulation: "[abstract] Computes chance-constrained reachable set (CCRS) at user-defined confidence level for mission planning."
+  uncertainty_treatment: "[abstract] Probabilistic energy map; chance constraint on energy feasibility of reaching locations."
+  experimental_platform: "[abstract] Simulations."
+  physical_validation: "[abstract] Not reported in abstract (simulation). NOT VERIFIED beyond abstract."
+  experiments_reported: "[abstract] True-positive rate of CCRS improves with more map data while false-positive rate stays low."
+  claimed_contributions: "[abstract] Learning reachable sets from mission data via chance constraints on uncertain energy costs."
+  limitations: "[inference] Ground robot, no aerodynamics/wind, reachability rather than trajectory optimization."
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - Clearest precedent of learned-energy-model uncertainty (GP) feeding a chance-constrained energy-feasibility decision."
+  threat_to_novelty: "C3 (methodological precedent): 'GP energy uncertainty -> chance-constrained energy feasibility' exists for ground robots; C3 novelty must rest on multirotor trajectory optimization + wind + battery ECM + physical validation."
+  notes: "Pair with quann2020offroad (GP path-energy prediction with correlated predictions)."
+
+- id: quann2020offroad
+  title: "Off-road ground robot path energy cost prediction through probabilistic spatial mapping"
+  authors: "Michael Quann; Lauro Ojeda; William Smith; Denise Rizzo; Matthew Castanier; Kira Barton"
+  year: 2019
+  venue: "Journal of Field Robotics, vol. 37, no. 3, pp. 421-439 (Crossref issued 2019; issue 2020)"
+  doi: "10.1002/rob.21927"
+  url: "https://doi.org/10.1002/rob.21927"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Ground vehicle model information used as GP prior/input."
+  propulsion_battery_model: "[abstract] GP regression map from position, heading, slope, satellite imagery to power; path energy = sum of power predictions."
+  optimization_formulation: "[abstract] Prediction only (no planner in abstract)."
+  uncertainty_treatment: "[abstract] GP predictive uncertainty; correlations between predictions along a path are kept to avoid overconfidence."
+  experimental_platform: "[abstract] Robot data collected in a 3D environment with varied terrain."
+  physical_validation: "[abstract] Experimental cross-validation of path energy predictions."
+  experiments_reported: "[abstract] Improved path-energy accuracy vs baseline; effect of GP inputs and kernel choice; vehicle modeling helps when data are sparse."
+  claimed_contributions: "[abstract] Hybrid GP + vehicle-model path energy prediction with correlated uncertainty."
+  limitations: "[inference] Ground robot; no wind; no battery dynamics."
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - Methodological warning: summing per-node GP variances as independent underestimates path-energy variance; directly relevant to an analytical Gaussian chance constraint on cumulative energy."
+  threat_to_novelty: "C1/C3 (partial, cross-domain): hybrid physics + GP energy prediction with path-level uncertainty exists for ground robots."
+  notes: "Cite when justifying correlated GP sampling (joint posterior across trajectory nodes) in C3."
+
+- id: munoz2023gaussian
+  title: "Gaussian Processes for Energy Consumption Estimation of Unmanned Aerial Vehicles"
+  authors: "Javier Muñoz; Blanca López; Luis Moreno"
+  year: 2023
+  venue: "2023 3rd International Conference on Electrical, Computer, Communications and Mechatronics Engineering (ICECCME), pp. 1-6"
+  doi: "10.1109/ICECCME57830.2023.10252348"
+  url: "https://doi.org/10.1109/ICECCME57830.2023.10252348"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "NOT VERIFIED"
+  propulsion_battery_model: "[abstract] GP regression of quadrotor energy consumption from flight data (two datasets); compared with ANNs."
+  optimization_formulation: "[abstract] None (estimation only)."
+  uncertainty_treatment: "[abstract] GP provides uncertainty assessment for unseen conditions; not used in planning."
+  experimental_platform: "[abstract] Two flight datasets (identities NOT VERIFIED)."
+  physical_validation: "[abstract] Data-driven validation on recorded flights."
+  experiments_reported: "[abstract] GPs outperform ANNs (no numbers in abstract)."
+  claimed_contributions: "[abstract] Claims first use of GPs to model UAV energy consumption."
+  limitations: "[inference] Pure GP (not physics residual); no planning or risk constraint."
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - Direct precedent for GP energy modeling of quadrotors with uncertainty."
+  threat_to_novelty: "C1 (partial): GP energy model for UAV exists; C3 not threatened (no optimizer)."
+  notes: "Use as citation that GP energy models with uncertainty are feasible; differentiate by physics-informed residual + use of variance in optimization."
+
+- id: bartlett2016enabling
+  title: "Enabling intelligent energy management for robots using publicly available maps"
+  authors: "Oliver Bartlett; Corina Gurau; Letizia Marchegiani; Ingmar Posner"
+  year: 2016
+  venue: "2016 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 2224-2229"
+  doi: "10.1109/IROS.2016.7759348"
+  url: "https://doi.org/10.1109/IROS.2016.7759348"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] None (avoids modeling robot internals)."
+  propulsion_battery_model: "[abstract] Heteroscedastic GP of power consumption from map-derived features."
+  optimization_formulation: "[abstract] Prediction only."
+  uncertainty_treatment: "[abstract] Heteroscedastic GP explicitly models variance due to exogenous latent factors (traffic, weather)."
+  experimental_platform: "[abstract] Ground mobile robot, 30 km of urban walkway data."
+  physical_validation: "[abstract] Yes - five test routes."
+  experiments_reported: "[abstract] 3.3% mean power difference, 6.6% energy error; variance predictions improved by 84.3% over a benchmark."
+  claimed_contributions: "[abstract] Map-based energy prediction with calibrated variance."
+  limitations: "[inference] Ground robot; no planning."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Template for heteroscedastic (input-dependent) power variance, which is what makes risk-aware trajectories differ from deterministic + margin."
+  threat_to_novelty: "none (cross-domain method precedent)."
+  notes: ""
+
+- id: asghar2023riskaware
+  title: "Risk-aware Recharging Rendezvous for a Collaborative Team of UAVs and UGVs"
+  authors: "Ahmad Bilal Asghar; Guangyao Shi; Nare Karapetyan; James Humann; Jean-Paul Reddinger; James Dotterweich; Pratap Tokekar"
+  year: 2023
+  venue: "2023 IEEE International Conference on Robotics and Automation (ICRA), pp. 5544-5550"
+  doi: "10.1109/ICRA48891.2023.10161446"
+  url: "https://doi.org/10.1109/ICRA48891.2023.10161446"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] None (combinatorial routing)."
+  propulsion_battery_model: "[abstract] Stochastic energy consumption, battery capacity limit."
+  optimization_formulation: "[abstract] Bi-criteria combinatorial problem (matching + knapsack constraint); bicriteria approximation algorithm."
+  uncertainty_treatment: "[abstract] Chance constraint: probability that no UAV runs out of charge >= user risk tolerance."
+  experimental_platform: "[abstract] Persistent-monitoring simulation."
+  physical_validation: "[abstract] None reported."
+  experiments_reported: "[abstract] Compared to baselines in simulation."
+  claimed_contributions: "[abstract] Risk-aware recharging rendezvous problem formulation and approximation algorithm."
+  limitations: "[inference] Energy distribution assumed, not calibrated; routing level only."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Battery-depletion chance constraints at routing level."
+  threat_to_novelty: "C3 (weak): risk-bounded depletion exists at routing level, not trajectory level."
+  notes: ""
+
+- id: shi2022riskaware
+  title: "Risk-aware UAV-UGV Rendezvous with Chance-Constrained Markov Decision Process"
+  authors: "Guangyao Shi; Nare Karapetyan; Ahmad Bilal Asghar; Jean-Paul Reddinger; James Dotterweich; James Humann; Pratap Tokekar"
+  year: 2022
+  venue: "2022 IEEE 61st Conference on Decision and Control (CDC), pp. 180-187"
+  doi: "10.1109/CDC51059.2022.9993358"
+  url: "https://doi.org/10.1109/CDC51059.2022.9993358"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] None (MDP)."
+  propulsion_battery_model: "[abstract] Stochastic UAV energy consumption with limited battery."
+  optimization_formulation: "[abstract] Chance-constrained MDP transformed to constrained MDP, solved by LP."
+  uncertainty_treatment: "[abstract] P(run out of charge) <= user tolerance."
+  experimental_platform: "[abstract] ISR mission simulation."
+  physical_validation: "[abstract] None reported."
+  experiments_reported: "[abstract] Effectiveness shown on ISR mission."
+  claimed_contributions: "[abstract] First CMDP formulation for UAV-UGV routing under power-consumption uncertainty (authors' claim)."
+  limitations: "[inference] Energy uncertainty model not calibrated on flights; discrete decisions."
+  code_data_available: "[abstract] arXiv 2204.04767 open access; code NOT VERIFIED."
+  relevance: "medium - Chance constraint on battery depletion in planning."
+  threat_to_novelty: "C3 (weak): mission-level depletion chance constraint exists; trajectory-level with calibrated model does not."
+  notes: ""
+
+- id: fowler2026prospect
+  title: "PRO-SPECT: Probabilistically Safe Scalable Planning for Energy-Aware Coordinated UAV-UGV Teams in Stochastic Environments"
+  authors: "Roger Fowler; Cahit Ikbal Er; Benjamin Johnsenberg; Yasin Yazicioglu"
+  year: 2026
+  venue: "arXiv:2604.02142 (v2 19 Jul 2026); comment: accepted to IROS 2026"
+  doi: "10.48550/arXiv.2604.02142"
+  url: "https://arxiv.org/abs/2604.02142"
+  peer_review: preprint
+  verification: {doi_resolved: "n/a (arXiv DataCite DOI; IROS DOI not found in Crossref search)", content_source: "abstract (arxiv.org)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] None (routing with random travel times)."
+  propulsion_battery_model: "[abstract] Energy limits; travel times random variables."
+  optimization_formulation: "[abstract] Mixed-integer program; polynomial-time PRO-SPECT algorithm; offline + online re-planning."
+  uncertainty_treatment: "[abstract] Mission-wide bound on probability of energy depletion at user risk level. Exact formulation (chance constraint vs other) NOT VERIFIED."
+  experimental_platform: "[abstract] Numerical comparisons and simulations."
+  physical_validation: "[abstract] None mentioned."
+  experiments_reported: "[abstract] Feasibility and complexity results; simulations."
+  claimed_contributions: "[abstract] Risk-bounded scalable UAV-UGV planning."
+  limitations: "[inference] Routing level; uncertainty model not calibrated on flights."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Most recent (2026) risk-bounded energy planner for UAVs."
+  threat_to_novelty: "C3 (weak): shows active 2026 interest in depletion-probability bounds; not trajectory level."
+  notes: "Search snippet claimed wind-uncertainty results; NOT VERIFIED from abstract."
+
+- id: qian2025adaptive
+  title: "Adaptive Probabilistic Planning for the Uncertain and Dynamic Orienteering Problem"
+  authors: "Qiuchen Qian; Yanran Wang; David Boyle"
+  year: 2025
+  venue: "IEEE Internet of Things Journal, vol. 12, no. 10, pp. 13988-14001"
+  doi: "10.1109/JIOT.2025.3525985"
+  url: "https://doi.org/10.1109/JIOT.2025.3525985"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] None (orienteering)."
+  propulsion_battery_model: "[abstract] Travel/power costs as distributions with unknown, time-varying parameters."
+  optimization_formulation: "[abstract] ADAPT: offline solution + iterative execution/online planning; path sequence optimized on safety beliefs."
+  uncertainty_treatment: "[abstract] Bayesian online estimation of power consumption; budget constraint via safety beliefs."
+  experimental_platform: "[abstract] Simulated UAV charging-scheduling for wireless rechargeable sensor networks."
+  physical_validation: "[abstract] None (extensive simulations)."
+  experiments_reported: "[abstract] 100% mission success rate across tested scenarios vs heuristics failing up to 70% and frequentist ~67% MSR."
+  claimed_contributions: "[abstract] UDOP formulation and ADAPT planner."
+  limitations: "[inference] Routing level, simulated energy."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Online Bayesian power-consumption updating for mission-level safety."
+  threat_to_novelty: "C3 (weak)."
+  notes: ""
+
+- id: hogge2015verification
+  title: "Verification of a Remaining Flying Time Prediction System for Small Electric Aircraft"
+  authors: "Edward F. Hogge; Brian M. Bole; Sixto L. Vazquez; José R. Celaya; Thomas H. Strom; Boyd L. Hill; Kyle M. Smalling; Cuong C. Quach"
+  year: 2015
+  venue: "Annual Conference of the PHM Society, vol. 7, no. 1"
+  doi: "10.36001/phmconf.2015.v7i1.2571"
+  url: "https://doi.org/10.36001/phmconf.2015.v7i1.2571"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Not modeled (vehicle restrained on a platform)."
+  propulsion_battery_model: "[abstract] Battery-charge prediction to a specified lower limit (model type NOT VERIFIED)."
+  optimization_formulation: "[abstract] None."
+  uncertainty_treatment: "[abstract] Accuracy requirements for an alarm warning when predicted remaining flying time falls below a threshold."
+  experimental_platform: "[abstract] Small UAV restrained to platform; repeated run-to-functional-failure with predefined propeller RPM profiles."
+  physical_validation: "[abstract] Yes - predicted vs actual time of crossing lower battery-charge limit."
+  experiments_reported: "[abstract] Repeated ground tests; specific error numbers NOT VERIFIED."
+  claimed_contributions: "[abstract] Verification procedure to build trust in remaining-flying-time prediction."
+  limitations: "[inference] Ground tests; no planning."
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - Template for physically validating reserve predictions (predicted vs actual threshold-crossing), which C3 needs."
+  threat_to_novelty: "C3 physical-validation component (partial): physical verification of reserve prediction exists, but not of an optimizer's risk guarantee."
+  notes: "Companion flight-test paper: hogge2017flight."
+
+- id: hogge2017flight
+  title: "Flight Tests of a Remaining Flying Time Prediction System for Small Electric Aircraft in the Presence of Faults"
+  authors: "Edward F. Hogge; Chetan S. Kulkarni; Sixto L. Vazquez; Kyle M. Smalling; Thomas H. Strom; Boyd L. Hill; Cuong C. Quach"
+  year: 2017
+  venue: "Annual Conference of the PHM Society, vol. 9, no. 1"
+  doi: "10.36001/phmconf.2017.v9i1.2192"
+  url: "https://doi.org/10.36001/phmconf.2017.v9i1.2192"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Not modeled; fixed timed airspeed profile flown."
+  propulsion_battery_model: "[abstract] Remaining-flying-time predictor (type NOT VERIFIED)."
+  optimization_formulation: "[abstract] None."
+  uncertainty_treatment: "[abstract] Two alarms: predicted 2 min remaining; battery charge below a reserve threshold defined as the energy to safely support two repeated aborted landing attempts. Simulated powertrain fault (resistor bank) in half the tests."
+  experimental_platform: "[abstract] Small electric UAV (eUAV) flight tests."
+  physical_validation: "[abstract] Yes - prediction accuracy measured against time the limit threshold was reached."
+  experiments_reported: "[abstract] Series of flight tests with/without simulated fault; numbers NOT VERIFIED."
+  claimed_contributions: "[abstract] Flight verification of remaining-flying-time prediction including faults."
+  limitations: "[inference] Fixed profile; no trajectory optimization."
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - Gives an operational, physically meaningful reserve definition (energy for two aborted landings) and a flight-test validation protocol."
+  threat_to_novelty: "C3 (weak/partial, validation protocol precedent)."
+  notes: "The resistor-bank fault is a cheap way to emulate higher internal resistance for C3 stress tests."
+
+- id: saha2011battery
+  title: "Battery health management system for electric UAVs"
+  authors: "Bhaskar Saha; Edwin Koshimoto; Cuong C. Quach; Edward F. Hogge; Thomas H. Strom; Boyd L. Hill; Sixto L. Vazquez; Kai Goebel"
+  year: 2011
+  venue: "2011 Aerospace Conference, pp. 1-9"
+  doi: "10.1109/AERO.2011.5747587"
+  url: "https://doi.org/10.1109/AERO.2011.5747587"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "NOT VERIFIED"
+  propulsion_battery_model: "[abstract] Detailed battery discharge model; usable charge depends on starting SOC, battery health and load profile."
+  optimization_formulation: "[abstract] None."
+  uncertainty_treatment: "[abstract] Particle filtering (Bayesian) to produce remaining-useful-life / end-of-discharge distributions."
+  experimental_platform: "[abstract] Electric UAV; hardware-in-the-loop tests."
+  physical_validation: "[abstract] HIL validation."
+  experiments_reported: "[abstract] HIL results (numbers NOT VERIFIED)."
+  claimed_contributions: "[abstract] Bayesian prognostic framework for end-of-discharge prediction."
+  limitations: "[inference] Not used for planning."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Foundational probabilistic end-of-discharge prediction for UAVs."
+  threat_to_novelty: "none for C3 optimizer; supports the case that SOC0/health uncertainty matters."
+  notes: ""
+
+- id: alcibar2025hybrid
+  title: "A hybrid probabilistic battery health management approach for robust inspection drone operations"
+  authors: "Jokin Alcibar; Jose I. Aizpurua; Ekhi Zugasti; Oier Peñagarikano"
+  year: 2025
+  venue: "Engineering Applications of Artificial Intelligence, vol. 146, art. 110246"
+  doi: "10.1016/j.engappai.2025.110246"
+  url: "https://doi.org/10.1016/j.engappai.2025.110246"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] None."
+  propulsion_battery_model: "[abstract] Electrochemistry-based Li-Po discharge model with CNN error correction."
+  optimization_formulation: "[abstract] None."
+  uncertainty_treatment: "[abstract] MC-dropout CNN for aleatoric + epistemic uncertainty on end-of-discharge voltage."
+  experimental_platform: "[abstract] Real inspection drones during offshore wind-turbine inspections."
+  physical_validation: "[abstract] Yes - EOD voltage measurements under varying loads."
+  experiments_reported: "[abstract] 14.8% improvement in probabilistic accuracy vs best quantile-regression baseline."
+  claimed_contributions: "[abstract] Hybrid physics + probabilistic ML for EOD prediction."
+  limitations: "[inference] Prediction only; no planning."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Physics + learned-residual with calibrated uncertainty on the battery side, structurally the same idea as C1+C3 on the power side."
+  threat_to_novelty: "C1/C3 (weak, battery-side analogue)."
+  notes: ""
+
+- id: zongo2026evtol
+  title: "eVTOL Aircraft Energy Overhead Estimation under Conflict Resolution in High-Density Airspaces"
+  authors: "Alex Zongo; Peng Wei"
+  year: 2026
+  venue: "arXiv:2604.06093; comment: accepted at ICNS 2026"
+  doi: "10.48550/arXiv.2604.06093"
+  url: "https://arxiv.org/abs/2604.06093"
+  peer_review: preprint
+  verification: {doi_resolved: "n/a (arXiv)", content_source: "abstract (arxiv.org)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Traffic simulation with MVP conflict resolution."
+  propulsion_battery_model: "[abstract] Physics-based power model."
+  optimization_formulation: "[abstract] None (estimation)."
+  uncertainty_treatment: "[abstract] ML estimator of energy overhead with uncertainty bounds; outcomes fall within bounds more often than nominal confidence (conservative). Calibration method NOT VERIFIED."
+  experimental_platform: "[abstract] Simulation, ~71,767 en-route sections."
+  physical_validation: "[abstract] None."
+  experiments_reported: "[abstract] Median overhead <1.5%; right-skewed up to ~44%; 95th percentile 3.84-5.3% -> suggested 4-5% reserve margin."
+  claimed_contributions: "[abstract] Quantile-based reserve sizing for eVTOL energy overhead."
+  limitations: "[inference] Simulated data; eVTOL not multirotor sUAS."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Example of deriving reserve margins from tail quantiles of a skewed energy distribution (supports VaR/CVaR over Gaussian)."
+  threat_to_novelty: "none"
+  notes: ""
+
+# ---------------------------------------------------------------------------
+# B. Risk-measure / stochastic-optimization methodology
+# ---------------------------------------------------------------------------
+- id: hakobyan2019cvar
+  title: "Risk-Aware Motion Planning and Control Using CVaR-Constrained Optimization"
+  authors: "Astghik Hakobyan; Gyeong Chan Kim; Insoon Yang"
+  year: 2019
+  venue: "IEEE Robotics and Automation Letters, vol. 4, no. 4, pp. 3924-3931"
+  doi: "10.1109/LRA.2019.2929980"
+  url: "https://doi.org/10.1109/LRA.2019.2929980"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] 12-dimensional quadrotor model."
+  propulsion_battery_model: "[abstract] None."
+  optimization_formulation: "[abstract] Two stage: RRT* reference, then receding-horizon controller with CVaR constraints; reformulated via CVaR reformulation + sample average approximation + mixed-integer convex program."
+  uncertainty_treatment: "[abstract] CVaR of collision risk with randomly moving obstacles; argues CVaR is coherent, convex and distinguishes tail events unlike chance constraints."
+  experimental_platform: "[abstract] Simulation."
+  physical_validation: "[abstract] None."
+  experiments_reported: "[abstract] Simulation with quadrotor model."
+  claimed_contributions: "[abstract] Tractable CVaR-constrained risk-aware planning/control."
+  limitations: "[inference] Safety (collision) risk, not energy; MI convex program not portable to fmincon directly."
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - Canonical SAA-CVaR constraint in quadrotor planning; the recommended C3 constraint is the energy analogue."
+  threat_to_novelty: "C3 (methodological only): CVaR-constrained quadrotor planning exists for collision risk; not for energy/SOC."
+  notes: "Related: Hakobyan & Yang ICRA 2020 (doi 10.1109/ICRA40945.2020.9196857) Wasserstein DR version, Crossref-verified."
+
+- id: hakobyan2022wasserstein
+  title: "Wasserstein Distributionally Robust Motion Control for Collision Avoidance Using Conditional Value-at-Risk"
+  authors: "Astghik Hakobyan; Insoon Yang"
+  year: 2022
+  venue: "IEEE Transactions on Robotics, vol. 38, no. 2, pp. 939-957"
+  doi: "10.1109/TRO.2021.3106827"
+  url: "https://doi.org/10.1109/TRO.2021.3106827"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Nonlinear vehicle models and a linearized quadrotor model."
+  propulsion_battery_model: "[abstract] None."
+  optimization_formulation: "[abstract] Wasserstein-ball distributionally robust MPC with CVaR risk constraint; Kantorovich duality -> finite NLP; spatial branch-and-bound with McCormick relaxations for global optimum (affine case)."
+  uncertainty_treatment: "[abstract] Ambiguity set around empirical distribution; probabilistic out-of-sample risk guarantee."
+  experimental_platform: "[abstract] Simulation."
+  physical_validation: "[abstract] None."
+  experiments_reported: "[abstract] With small sample sizes, the DR method avoids obstacles with out-of-sample guarantee while its SAA counterpart fails."
+  claimed_contributions: "[abstract] DR-CVaR MPC with out-of-sample guarantees."
+  limitations: "[inference] Heavy reformulation and global solver; collision not energy."
+  code_data_available: "[abstract] arXiv 2001.04727 open access; code NOT VERIFIED."
+  relevance: "medium - Shows SAA-CVaR can under-protect when the uncertainty distribution is estimated from few samples (relevant because C3 wind/GP error distributions come from few real flights)."
+  threat_to_novelty: "none for C3 energy; methodological caution."
+  notes: "Too heavy for 3-month fmincon project; a Wasserstein inflation term is an optional extension."
+
+- id: hewing2020cautious
+  title: "Cautious Model Predictive Control Using Gaussian Process Regression"
+  authors: "Lukas Hewing; Juraj Kabzan; Melanie N. Zeilinger"
+  year: 2020
+  venue: "IEEE Transactions on Control Systems Technology, vol. 28, no. 6, pp. 2736-2743"
+  doi: "10.1109/TCST.2019.2949757"
+  url: "https://doi.org/10.1109/TCST.2019.2949757"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Nominal model + additive GP for unmodeled nonlinear dynamics."
+  propulsion_battery_model: "[abstract] None."
+  optimization_formulation: "[abstract] Chance-constrained MPC with residual GP uncertainty propagated (with approximations for efficiency)."
+  uncertainty_treatment: "[abstract] GP residual variance propagated and used in chance constraints (cautious control)."
+  experimental_platform: "[abstract] Simulation + hardware autonomous racing with RC race cars at 20 ms sampling."
+  physical_validation: "[abstract] Yes (race cars, not aerial)."
+  experiments_reported: "[abstract] Improvements in performance and safety over nominal controller."
+  claimed_contributions: "[abstract] Principled chance-constrained GP-MPC formulation."
+  limitations: "[inference] GP on dynamics, not energy; ground vehicles."
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - Canonical 'nominal physics + GP residual + variance in chance constraints' template that C3 transposes to power."
+  threat_to_novelty: "C3 (methodological): cannot claim novelty for GP-residual chance constraints per se; only for applying them to electrical power/terminal SOC with physical validation."
+  notes: ""
+
+- id: torrente2021datadriven
+  title: "Data-Driven MPC for Quadrotors"
+  authors: "Guillem Torrente; Elia Kaufmann; Philipp Foehn; Davide Scaramuzza"
+  year: 2021
+  venue: "IEEE Robotics and Automation Letters, vol. 6, no. 2, pp. 3769-3776"
+  doi: "10.1109/LRA.2021.3061307"
+  url: "https://doi.org/10.1109/LRA.2021.3061307"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Quadrotor nominal model + GP model of aerodynamic effects."
+  propulsion_battery_model: "[abstract] None."
+  optimization_formulation: "[abstract] GP incorporated in real-time MPC."
+  uncertainty_treatment: "[abstract] Abstract does not mention use of GP variance in the MPC; NOT VERIFIED whether variance is used."
+  experimental_platform: "[abstract] Synthetic and real-world quadrotor experiments up to 14 m/s and beyond 4 g."
+  physical_validation: "[abstract] Yes."
+  experiments_reported: "[abstract] Up to 70% reduction in tracking error vs linear drag model at high speed."
+  claimed_contributions: "[abstract] Efficient GP aerodynamic residual inside quadrotor MPC."
+  limitations: "[inference] Dynamics/tracking focus, not energy; GP on accelerations not power."
+  code_data_available: "NOT VERIFIED (code believed public; not checked)"
+  relevance: "high - Shows GP residuals are tractable inside quadrotor optimal control in real time."
+  threat_to_novelty: "C3 (weak): GP residual in quadrotor OCP exists, but on dynamics, not energy."
+  notes: ""
+
+- id: calafiore2006scenario
+  title: "The Scenario Approach to Robust Control Design"
+  authors: "G. C. Calafiore; M. C. Campi"
+  year: 2006
+  venue: "IEEE Transactions on Automatic Control, vol. 51, no. 5, pp. 742-753"
+  doi: "10.1109/TAC.2006.875041"
+  url: "https://doi.org/10.1109/TAC.2006.875041"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] General (LMI-representable robust control)."
+  propulsion_battery_model: "[abstract] None."
+  optimization_formulation: "[abstract] Linear objective with sampled convex constraints (scenario program)."
+  uncertainty_treatment: "[abstract] Explicit sample-size bound for a-priori probabilistic robustness guarantee."
+  experimental_platform: "[abstract] Theory."
+  physical_validation: "n/a"
+  experiments_reported: "n/a"
+  claimed_contributions: "[abstract] Scenario approach with explicit sample complexity."
+  limitations: "[abstract] Guarantees stated for convex constraints; [inference] do not transfer to a nonconvex trajectory NLP solved by fmincon."
+  code_data_available: "n/a"
+  relevance: "medium - Needed to justify why the scenario approach is NOT the recommended C3 method (nonconvexity, sample counts scale with decision dimension)."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: campi2008exact
+  title: "The Exact Feasibility of Randomized Solutions of Uncertain Convex Programs"
+  authors: "M. C. Campi; S. Garatti"
+  year: 2008
+  venue: "SIAM Journal on Optimization, vol. 19, no. 3, pp. 1211-1230"
+  doi: "10.1137/07069821X"
+  url: "https://doi.org/10.1137/07069821X"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "n/a"
+  propulsion_battery_model: "n/a"
+  optimization_formulation: "[abstract] Randomized (scenario) solutions of uncertain convex programs."
+  uncertainty_treatment: "[abstract] Exact feasibility for fully-supported problems; bounds for other convex programs."
+  experimental_platform: "n/a"
+  physical_validation: "n/a"
+  experiments_reported: "n/a"
+  claimed_contributions: "[abstract] Tight (exact) feasibility result improving earlier scenario bounds."
+  limitations: "[abstract] Convex programs only."
+  code_data_available: "n/a"
+  relevance: "medium - Standard citation for scenario sample sizes."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: rockafellar2000cvar
+  title: "Optimization of conditional value-at-risk"
+  authors: "R. Tyrrell Rockafellar; Stanislav Uryasev"
+  year: 2000
+  venue: "The Journal of Risk, vol. 2, no. 3, pp. 21-41"
+  doi: "10.21314/JOR.2000.038"
+  url: "https://doi.org/10.21314/JOR.2000.038"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "n/a"
+  propulsion_battery_model: "n/a"
+  optimization_formulation: "[abstract] Simultaneous VaR computation and CVaR minimization; scenario-based versions reduce to LP / nonsmooth programming."
+  uncertainty_treatment: "[abstract] CVaR (mean excess loss); applicable to percentile optimization outside finance."
+  experimental_platform: "n/a"
+  physical_validation: "n/a"
+  experiments_reported: "[abstract] Portfolio applications."
+  claimed_contributions: "[abstract] Tractable CVaR optimization."
+  limitations: "n/a"
+  code_data_available: "n/a"
+  relevance: "high - The auxiliary-variable (t, s_i) CVaR formulation is exactly what makes SAA-CVaR implementable in fmincon with smooth constraints."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: blackmore2011chance
+  title: "Chance-Constrained Optimal Path Planning With Obstacles"
+  authors: "Lars Blackmore; Masahiro Ono; Brian C. Williams"
+  year: 2011
+  venue: "IEEE Transactions on Robotics, vol. 27, no. 6, pp. 1080-1094"
+  doi: "10.1109/TRO.2011.2161160"
+  url: "https://doi.org/10.1109/TRO.2011.2161160"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Linear-Gaussian systems."
+  propulsion_battery_model: "[abstract] None."
+  optimization_formulation: "[abstract] Chance-constrained path planning approximated as disjunctive convex program; branch-and-bound."
+  uncertainty_treatment: "[abstract] Bounds failure probability (collision / leaving region) below threshold."
+  experimental_platform: "[abstract] Aircraft obstacle-avoidance example (empirical validation)."
+  physical_validation: "NOT VERIFIED"
+  experiments_reported: "[abstract] Empirical validation example."
+  claimed_contributions: "[abstract] Probabilistic (vs set-bounded) uncertainty in path planning."
+  limitations: "[abstract] Linear-Gaussian assumption."
+  code_data_available: "n/a"
+  relevance: "medium - Foundational analytical (Gaussian) chance constraint for planning."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: aggarwal2020chance
+  title: "Chance-Constrained Approach to Optimal Path Planning for Urban UAS"
+  authors: "Rachit Aggarwal; Mrinal Kumar"
+  year: 2020
+  venue: "AIAA Scitech 2020 Forum"
+  doi: "10.2514/6.2020-0857"
+  url: "https://doi.org/10.2514/6.2020-0857"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "NOT VERIFIED"
+  propulsion_battery_model: "[abstract] None."
+  optimization_formulation: "[abstract] Constrained optimal control; Delaunay-triangulation initial guess."
+  uncertainty_treatment: "[abstract] Chance constraints on uncertain keep-out zones converted to deterministic form via inverse CDF; family of solutions by varying allowable risk."
+  experimental_platform: "[abstract] Simulation."
+  physical_validation: "[abstract] None."
+  experiments_reported: "[abstract] Risk-parameterized family of solutions."
+  claimed_contributions: "[abstract] Inverse-CDF chance-constrained OCP for urban UAS."
+  limitations: "[inference] Geometric risk, not energy."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Demonstrates the analytical inverse-CDF chance constraint inside a direct OCP solver and the 'sweep the risk level' reporting style C3 can copy."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: akella2025riskaware
+  title: "Risk-Aware Robotics: Tail Risk Measures in Planning, Control, and Verification [Focus on Education]"
+  authors: "Prithvi Akella; Anushri Dixit; Mohamadreza Ahmadi; Lars Lindemann; Margaret P. Chapman; George J. Pappas; Aaron D. Ames; Joel W. Burdick"
+  year: 2025
+  venue: "IEEE Control Systems Magazine, vol. 45, no. 4, pp. 46-78"
+  doi: "10.1109/MCS.2025.3577050"
+  url: "https://doi.org/10.1109/MCS.2025.3577050"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "n/a (tutorial)"
+  propulsion_battery_model: "n/a"
+  optimization_formulation: "[abstract] Survey of tail-risk measures across planning, control, verification."
+  uncertainty_treatment: "[abstract] Tail risk measures (e.g., CVaR family) defined with examples."
+  experimental_platform: "n/a"
+  physical_validation: "n/a"
+  experiments_reported: "n/a"
+  claimed_contributions: "[abstract] Tutorial + survey of open problems."
+  limitations: "n/a"
+  code_data_available: "[abstract] arXiv 2403.18972 open access."
+  relevance: "medium - Best single tutorial reference for choosing/justifying CVaR in C3."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: gao2025drcc
+  title: "Distributionally Robust Chance-Constrained Task Assignment for Heterogeneous UAVs with Time Windows Under Uncertain Fuel Consumption"
+  authors: "Zhichao Gao; Mingfa Zheng; Yu Mei; Aoyu Zheng; Haitao Zhong"
+  year: 2025
+  venue: "Drones, vol. 9, no. 9, art. 633"
+  doi: "10.3390/drones9090633"
+  url: "https://doi.org/10.3390/drones9090633"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] None (task assignment)."
+  propulsion_battery_model: "[abstract] Random fuel/energy consumption estimated from historical samples."
+  optimization_formulation: "[abstract] Chance-constrained combinatorial program solved by SAA; then 1-Wasserstein DRCC approximated by CVaR -> MILP."
+  uncertainty_treatment: "[abstract] SAA vs Wasserstein DR chance constraints with CVaR approximation."
+  experimental_platform: "[abstract] Numerical experiments."
+  physical_validation: "[abstract] None."
+  experiments_reported: "[abstract] DRCC reduces out-of-sample constraint violation vs SAA."
+  claimed_contributions: "[abstract] Tractable DRCC task assignment under uncertain consumption."
+  limitations: "[inference] Assignment level; synthetic data."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Recent evidence that CVaR is the standard tractable surrogate for (DR) energy chance constraints and that plain SAA under-protects out of sample."
+  threat_to_novelty: "none for trajectory-level C3."
+  notes: ""
+
+- id: chagas2025dynamic
+  title: "A dynamic drone routing problem with uncertain demand and energy consumption"
+  authors: "Guilherme O. Chagas; Leandro C. Coelho; Demetrio Laganà; Patrizia Beraldi"
+  year: 2025
+  venue: "Transportation Research Part B: Methodological, vol. 202, art. 103335"
+  doi: "10.1016/j.trb.2025.103335"
+  url: "https://doi.org/10.1016/j.trb.2025.103335"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] None (MDP routing)."
+  propulsion_battery_model: "[abstract] Energy consumption uncertain due to payload and weather."
+  optimization_formulation: "[abstract] MDP with approximate dynamic programming / cost function approximation."
+  uncertainty_treatment: "[abstract] Chance constraints ensure trips complete safely."
+  experimental_platform: "[abstract] 300 computational instances."
+  physical_validation: "[abstract] None."
+  experiments_reported: "[abstract] Outperforms myopic, PFA and oracle-based comparisons."
+  claimed_contributions: "[abstract] Integrated routing, drone usage and battery management under uncertainty."
+  limitations: "[inference] Operations-research level."
+  code_data_available: "NOT VERIFIED"
+  relevance: "low - Shows energy chance constraints are routine in OR drone routing."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: cheng2024robust
+  title: "Robust Drone Delivery with Weather Information"
+  authors: "Chun Cheng; Yossiri Adulyasak; Louis-Martin Rousseau"
+  year: 2024
+  venue: "Manufacturing & Service Operations Management, vol. 26, no. 4, pp. 1402-1421"
+  doi: "10.1287/msom.2022.0339"
+  url: "https://doi.org/10.1287/msom.2022.0339"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] None (scheduling)."
+  propulsion_battery_model: "[abstract] Flight times uncertain due to wind."
+  optimization_formulation: "[abstract] Two-period adaptive distributionally robust scheduling; branch-and-cut."
+  uncertainty_treatment: "[abstract] Cluster-wise ambiguity set built from wind observation data; essential riskiness index; schedule adapts to midday weather update."
+  experimental_platform: "[abstract] Out-of-sample tests with wind data."
+  physical_validation: "[abstract] None."
+  experiments_reported: "[abstract] Reduced lateness out of sample vs classical models."
+  claimed_contributions: "[abstract] Adaptive DRO with weather-information updates."
+  limitations: "[inference] Lateness not energy; scheduling level."
+  code_data_available: "NOT VERIFIED"
+  relevance: "low - Example of building an uncertainty set from real wind observations and updating with newer forecasts."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: tran2024stochastic
+  title: "Stochastic Predictive Control with Time-Joint State Constraint Violation Probability Objective for Drone Delivery of Medical Products"
+  authors: "Trung Bach Tran; Ilya Kolmanovsky"
+  year: 2024
+  venue: "IFAC-PapersOnLine, vol. 58, no. 28, pp. 474-479"
+  doi: "10.1016/j.ifacol.2025.01.091"
+  url: "https://doi.org/10.1016/j.ifacol.2025.01.091"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Vehicle routing state model (not flight dynamics)."
+  propulsion_battery_model: "[abstract] Battery and delivery capacity states."
+  optimization_formulation: "[abstract] Stochastic predictive control minimizing time-joint constraint violation probability."
+  uncertainty_treatment: "[abstract] Violation = drone runs out of battery or facility runs out of stock."
+  experimental_platform: "[abstract] Illustrative Rwanda medical-delivery example."
+  physical_validation: "[abstract] None."
+  experiments_reported: "[abstract] Illustrative example only."
+  claimed_contributions: "[abstract] TJSCVP objective for drone delivery."
+  limitations: "[inference] Routing level."
+  code_data_available: "NOT VERIFIED"
+  relevance: "low"
+  threat_to_novelty: "none"
+  notes: ""
+
+# ---------------------------------------------------------------------------
+# C. Battery-aware optimal control / planning (deterministic)
+# ---------------------------------------------------------------------------
+- id: borbolla2026battery
+  title: "Dynamic battery-aware auxiliary reference system for improving real-time model predictive control implementation in quadrotors"
+  authors: "Patricio Borbolla-Burillo; David Sotelo; Antonio Favela-Contreras; Francisco Beltran-Carbajal; Hugo Yañez-Badillo; Carlos Sotelo"
+  year: 2026
+  venue: "Systems Science & Control Engineering, vol. 14, no. 1"
+  doi: "10.1080/21642583.2026.2671488"
+  url: "https://doi.org/10.1080/21642583.2026.2671488"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Quadrotor under MPC."
+  propulsion_battery_model: "[abstract] Models relation between positional error and discharge rate from control action; targets desired voltage sag."
+  optimization_formulation: "[abstract] MPC with auxiliary transient z-reference shaped by voltage-sag target."
+  uncertainty_treatment: "[abstract] None stated."
+  experimental_platform: "[abstract] Real-time experiments, three scenarios."
+  physical_validation: "[abstract] Yes."
+  experiments_reported: "[abstract] Extended flight time without notably affecting tracking; avoided unexpected shutdowns."
+  claimed_contributions: "[abstract] Battery-aware reference that limits voltage sag."
+  limitations: "[inference] Deterministic; covered in depth by another researcher."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Physical evidence that voltage sag (not just energy) is an operational constraint."
+  threat_to_novelty: "C3 (weak): battery-aware MPC on real hardware exists, but no uncertainty."
+  notes: "Brief entry only per instructions."
+
+- id: kidambi2026battery
+  title: "Battery-Aware Predictive Trajectory Planning and Control for Multirotors Under Disturbances"
+  authors: "Krishna Bhavithavya Kidambi"
+  year: 2026
+  venue: "arXiv:2609.12188 (cs.RO), submitted 10 Sep 2026"
+  doi: "10.48550/arXiv.2609.12188"
+  url: "https://arxiv.org/abs/2609.12188"
+  peer_review: preprint
+  verification: {doi_resolved: "n/a (arXiv)", content_source: "abstract (arxiv.org)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Closed-loop vehicle simulation with motor and battery."
+  propulsion_battery_model: "[abstract] Reduced-order battery model validated against Simscape equivalent-circuit reference; terminal voltage limits actuator capability. Search snippet (NOT VERIFIED in abstract): two-RC Thevenin with SOC-dependent parameters, 0.64% power error."
+  optimization_formulation: "[abstract] Candidate trajectories scored by closed-loop propagation; best selected (not gradient NLP)."
+  uncertainty_treatment: "[abstract] None (deterministic); disturbances are spatially localized regions."
+  experimental_platform: "[abstract] Simulation; 150 s, 640 m mission with three disturbance regions."
+  physical_validation: "[abstract] None described."
+  experiments_reported: "[abstract] ~7.5% less electrical energy and ~72% lower tracking error vs disturbance-aware fixed-reference baseline; battery terms change selection only when depleted."
+  claimed_contributions: "[abstract] Coupled vehicle-motor-battery predictive planning."
+  limitations: "[inference] No uncertainty, no flight tests, single author preprint."
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - Closest 2026 battery-aware multirotor planner; its ablation (battery terms matter only at low SOC) is directly relevant to when battery-aware C3 changes decisions."
+  threat_to_novelty: "C2/C3 (partial): battery ECM in multirotor trajectory selection exists (deterministic, simulated)."
+  notes: "Cite as deterministic battery-aware baseline; C3 adds probabilistic reserve and physical validation."
+
+- id: gupta2026bcnmpc
+  title: "BC-NMPC: Battery-Constrained NMPC with Propulsion Prediction and Replanning for High-Speed Flight"
+  authors: "Parakh M. Gupta; Matej Mihulka; Matej Novosad; Robert Penicka; Martin Saska"
+  year: 2026
+  venue: "arXiv:2607.23867 (v2 5 Oct 2026); comment: submitted to Elsevier RAS"
+  doi: "10.48550/arXiv.2607.23867"
+  url: "https://arxiv.org/abs/2607.23867"
+  peer_review: preprint
+  verification: {doi_resolved: "n/a (arXiv)", content_source: "abstract (arxiv.org)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Quadrotor NMPC for high-speed flight."
+  propulsion_battery_model: "[abstract] Battery + propulsion models predict voltage, current, power and maximum available thrust online (model type NOT VERIFIED)."
+  optimization_formulation: "[abstract] NMPC with thrust awareness + trajectory replanning."
+  uncertainty_treatment: "[abstract] None mentioned."
+  experimental_platform: "[abstract] Real-world flights (model accuracy); replanning in simulation."
+  physical_validation: "[abstract] Partial - model accuracy verified in flight."
+  experiments_reported: "[abstract] 25% (no replanning) and 88% (with replanning) mean position error reduction at end of battery capacity vs unaware controller."
+  claimed_contributions: "[abstract] Battery-constrained NMPC with SOC-dependent thrust limits."
+  limitations: "[inference] Deterministic; racing focus."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Evidence that SOC-dependent available thrust matters in practice; supports including voltage-limited power in C3 scenarios."
+  threat_to_novelty: "C3 (weak): battery-limited thrust in OCP exists, deterministic."
+  notes: ""
+
+- id: bauersfeld2022range
+  title: "Range, Endurance, and Optimal Speed Estimates for Multicopters"
+  authors: "Leonard Bauersfeld; Davide Scaramuzza"
+  year: 2022
+  venue: "IEEE Robotics and Automation Letters, vol. 7, no. 2, pp. 2953-2960"
+  doi: "10.1109/LRA.2022.3145063"
+  url: "https://doi.org/10.1109/LRA.2022.3145063"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] First-principles BEM aerodynamic multicopter model."
+  propulsion_battery_model: "[abstract] Electric-motor model + gray-box battery model; cell voltage predicted with 1.3% relative error (43.1 mV) under non-constant discharge."
+  optimization_formulation: "[abstract] Range/endurance/optimal-speed estimation (not trajectory optimization)."
+  uncertainty_treatment: "[abstract] None."
+  experimental_platform: "[abstract] Test bench + flights up to 65 km/h in a large motion-capture system."
+  physical_validation: "[abstract] Yes."
+  experiments_reported: "[abstract] Voltage error 1.3%; pen-and-paper estimator."
+  claimed_contributions: "[abstract] First general approach for range/endurance/optimal speed of multicopters (authors' claim)."
+  limitations: "[inference] Deterministic."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Gold-standard deterministic battery+propulsion model; also defines the deterministic baseline against which C3 risk-aware plans are compared."
+  threat_to_novelty: "C1 (partial; covered by other researchers)."
+  notes: ""
+
+# ---------------------------------------------------------------------------
+# D. Wind-aware energy planning and wind uncertainty
+# ---------------------------------------------------------------------------
+- id: ware2016analysis
+  title: "An analysis of wind field estimation and exploitation for quadrotor flight in the urban canopy layer"
+  authors: "John Ware; Nicholas Roy"
+  year: 2016
+  venue: "2016 IEEE International Conference on Robotics and Automation (ICRA), pp. 1507-1514"
+  doi: "10.1109/ICRA.2016.7487287"
+  url: "https://doi.org/10.1109/ICRA.2016.7487287"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "NOT VERIFIED"
+  propulsion_battery_model: "[abstract] Empirically derived power consumption model."
+  optimization_formulation: "[abstract] Minimum-energy trajectory planner, wind-aware vs wind-naive."
+  uncertainty_treatment: "[abstract] Wind field generated by CFD from estimated prevailing wind speed/heading; explicit forecast-error handling NOT VERIFIED."
+  experimental_platform: "[abstract] MIT campus CFD wind fields (simulation)."
+  physical_validation: "NOT VERIFIED (abstract reports planning comparisons)."
+  experiments_reported: "[abstract] Wind-aware trajectories reduce flight time, total energy and failures from excess airspeed vs wind-naive."
+  claimed_contributions: "[abstract] CFD-based wind estimation exploited for energy-efficient quadrotor planning."
+  limitations: "[inference] Planner evaluated in same wind it assumes (perfect-information style)."
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - Canonical wind-aware vs wind-naive energy comparison; C3 should add a third arm: wind-aware with forecast error."
+  threat_to_novelty: "C2/C3 (partial): wind-aware minimum-energy multirotor planning exists; robustness to forecast error not addressed in abstract."
+  notes: "Correct DOI is 10.1109/ICRA.2016.7487287 (not 7487600)."
+
+- id: alsabban2013wind
+  title: "Wind-energy based path planning for Unmanned Aerial Vehicles using Markov Decision Processes"
+  authors: "Wesam H. Al-Sabban; Luis F. Gonzalez; Ryan N. Smith"
+  year: 2013
+  venue: "2013 IEEE International Conference on Robotics and Automation (ICRA), pp. 784-789"
+  doi: "10.1109/ICRA.2013.6630662"
+  url: "https://doi.org/10.1109/ICRA.2013.6630662"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "NOT VERIFIED"
+  propulsion_battery_model: "NOT VERIFIED"
+  optimization_formulation: "[abstract] MDP path planning through uncertain time-varying wind."
+  uncertainty_treatment: "[abstract] Gaussian distribution on wind in each cell; robust path from most-visited cells while sampling."
+  experimental_platform: "[abstract] Simulation."
+  physical_validation: "[abstract] None."
+  experiments_reported: "[abstract] Compared to direct line for energy and time."
+  claimed_contributions: "[abstract] Wind-uncertainty-aware energy-exploiting path planning."
+  limitations: "[inference] Grid/MDP; no battery."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Early explicit Gaussian wind uncertainty in UAV energy planning."
+  threat_to_novelty: "C3 (weak)."
+  notes: ""
+
+- id: kularatne2018optimal
+  title: "Optimal Path Planning in Time-Varying Flows with Forecasting Uncertainties"
+  authors: "Dhanushka Kularatne; Hadi Hajieghrary; M. Ani Hsieh"
+  year: 2018
+  venue: "2018 IEEE International Conference on Robotics and Automation (ICRA), pp. 4857-4864"
+  doi: "10.1109/ICRA.2018.8460221"
+  url: "https://doi.org/10.1109/ICRA.2018.8460221"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Vehicle in uncertain flow (marine)."
+  propulsion_battery_model: "[abstract] Energy cost of paths."
+  optimization_formulation: "[abstract] MDP minimum-expected-cost policy; graph-search minimum-expected-cost path."
+  uncertainty_treatment: "[abstract] Uncertain flow forecasts; transition-probability model; expected cost of executing a path in an uncertain field."
+  experimental_platform: "[abstract] Ocean simulations."
+  physical_validation: "[abstract] None."
+  experiments_reported: "[abstract] Minimum-energy paths in simulated ocean."
+  claimed_contributions: "[abstract] Planning with explicit forecast uncertainty."
+  limitations: "[inference] Marine; expected cost only (no tail risk)."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Zermelo-type energy planning that explicitly models forecast error."
+  threat_to_novelty: "C3 (weak, cross-domain)."
+  notes: ""
+
+- id: kakavitsas2024takeoff
+  title: "Quadrotor Takeoff Trajectory Planning in a One-Dimensional Uncertain Wind-field Aided by Wind-Sensing Infrastructure"
+  authors: "Nicholas P. Kakavitsas; Artur Wolek"
+  year: 2024
+  venue: "AIAA SCITECH 2024 Forum"
+  doi: "10.2514/6.2024-0987"
+  url: "https://doi.org/10.2514/6.2024-0987"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex + arXiv 2402.01518)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Vertical-plane rigid-body quadrotor."
+  propulsion_battery_model: "[abstract] None stated."
+  optimization_formulation: "[abstract] Minimum-time optimal control solved by numerical optimal control."
+  uncertainty_treatment: "[abstract] Noisy anemometer network; GP regression predicts wind at unsampled locations/future times; planner uses predicted wind (risk constraint NOT stated)."
+  experimental_platform: "[abstract] Simulation examples."
+  physical_validation: "[abstract] None."
+  experiments_reported: "[abstract] Comparisons under varying wind and sensing characteristics."
+  claimed_contributions: "[abstract] GP wind prediction feeding quadrotor OCP."
+  limitations: "[inference] Minimum time, not energy; uses GP mean."
+  code_data_available: "[abstract] arXiv open access; code NOT VERIFIED."
+  relevance: "medium - Shows GP wind posterior + direct OCP for quadrotors; C3 can use GP wind variance as forecast-error model."
+  threat_to_novelty: "C3 (weak)."
+  notes: ""
+
+- id: yacef2020energy
+  title: "Energy-Efficiency Path Planning for Quadrotor UAV Under Wind Conditions"
+  authors: "Fouad Yacef; Nassim Rizoug; Laid Degaa; Mustapha Hamerlain"
+  year: 2020
+  venue: "2020 7th International Conference on Control, Decision and Information Technologies (CoDIT), pp. 1133-1138"
+  doi: "10.1109/CoDIT49905.2020.9263968"
+  url: "https://doi.org/10.1109/CoDIT49905.2020.9263968"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "NOT VERIFIED"
+  propulsion_battery_model: "[abstract] Power-loss model with energy as function of rotor speed and acceleration."
+  optimization_formulation: "[abstract] Minimum-energy optimal control for point-to-point mission under wind."
+  uncertainty_treatment: "[abstract] None (known wind)."
+  experimental_platform: "[abstract] Simulation."
+  physical_validation: "[abstract] None."
+  experiments_reported: "[abstract] Compared with adaptive control approach."
+  claimed_contributions: "[abstract] Min-energy OCP for quadrotor in wind."
+  limitations: "[inference] Perfect wind knowledge."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Deterministic wind-aware OCP baseline (perfect information)."
+  threat_to_novelty: "C2 (weak)."
+  notes: ""
+
+- id: banerjee2024energy
+  title: "Energy-Optimized Path Planning for UAS in Varying Winds via Reinforcement Learning"
+  authors: "Portia Banerjee; Kevin Bradner"
+  year: 2024
+  venue: "AIAA AVIATION Forum and ASCEND 2024"
+  doi: "10.2514/6.2024-4545"
+  url: "https://doi.org/10.2514/6.2024-4545"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "full text pp. 1-3 (NASA NTRS PDF) + abstract", verified_on: "2026-12-01"}
+  dynamics_model: "[full text] Lumped-mass octocopter model."
+  propulsion_battery_model: "[full text] Powertrain dynamics + electrochemistry-based battery model."
+  optimization_formulation: "[abstract] RL on 7x7 grid MDP; objective combines mission assurance, safety, energy and time."
+  uncertainty_treatment: "[abstract] Next state sampled from distribution depending on action and local wind."
+  experimental_platform: "[abstract] Simulation."
+  physical_validation: "[abstract] None."
+  experiments_reported: "[abstract] Minimum-time and minimum-energy paths under varying wind (numbers NOT VERIFIED)."
+  claimed_contributions: "[abstract] MDP capturing energy/time/risk trade-offs."
+  limitations: "[inference] Coarse grid; simulation only."
+  code_data_available: "NOT VERIFIED"
+  relevance: "low - NASA example coupling wind stochasticity with electrochemical battery model."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: li2026logistics
+  title: "Path planning for logistics UAVs considering energy consumption and safety under wind field uncertainty"
+  authors: "Mingyang Li; Lichao Wang; Shulu Chen"
+  year: 2026
+  venue: "Cleaner Logistics and Supply Chain, vol. 21, art. 100378"
+  doi: "10.1016/j.clscn.2026.100378"
+  url: "https://doi.org/10.1016/j.clscn.2026.100378"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Multirotor (energy model form NOT VERIFIED)."
+  propulsion_battery_model: "[abstract] Physical flight energy from predicted wind; uncertainty multiplies energy into an equivalent cost."
+  optimization_formulation: "[abstract] Precomputed 26-neighbourhood cost tensors; 3D A* search."
+  uncertainty_treatment: "[abstract] Fourier neural operator surrogate predicts urban wind and its spatial uncertainty; multiplicative uncertainty penalty."
+  experimental_platform: "[abstract] CFD wind fields of Macao Peninsula; five meteorological scenarios; 13 routes."
+  physical_validation: "[abstract] None."
+  experiments_reported: "[abstract] Risk exposure 25.76% -> 7.12% vs energy-optimal at +2.34% energy; -4.40%/-5.25% energy vs geometric shortest path."
+  claimed_contributions: "[abstract] Uncertainty-modulated energy cost with FNO wind surrogate."
+  limitations: "[inference] Heuristic risk (not probabilistic battery constraint); graph search; simulation."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - 2026 wind-uncertainty-aware multirotor energy planning; gives a concrete 'risk exposure vs energy' trade-off number."
+  threat_to_novelty: "C3 (weak/partial): wind-uncertainty-aware multirotor energy path planning exists, but heuristic and simulated."
+  notes: ""
+
+- id: li2026ber
+  title: "Robust Energy-Aware Routing for Air-Ground Cooperative Multi-UAV Delivery in Wind-Uncertain Environments"
+  authors: "Tianshun Li; Hongliang Lu; Yanggang Sheng; Zhongzhen Wang; Haoang Li; Xinhu Zheng"
+  year: 2026
+  venue: "arXiv:2604.13441 (cs.RO), 15 Apr 2026"
+  doi: "10.48550/arXiv.2604.13441"
+  url: "https://arxiv.org/abs/2604.13441"
+  peer_review: preprint
+  verification: {doi_resolved: "n/a (arXiv)", content_source: "abstract (arxiv.org)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Not specified (hierarchical architecture with decentralized trajectory execution)."
+  propulsion_battery_model: "[abstract] Time-dependent energy graph with wind-induced aerodynamic edge costs."
+  optimization_formulation: "[abstract] Online risk-sensitive routing (BER) with continuous return-feasibility checks."
+  uncertainty_treatment: "[abstract] Time-varying, partially observable wind; 'uncertainty-aware risk' (formulation NOT VERIFIED)."
+  experimental_platform: "[abstract] Unreal Engine synthetic graphs driven by quasi-real wind logs."
+  physical_validation: "[abstract] None."
+  experiments_reported: "[abstract] Higher mission success, fewer wind-induced failures vs static/greedy baselines."
+  claimed_contributions: "[abstract] Wind-aware, return-feasibility-checking energy routing."
+  limitations: "[inference] Routing level; simulation."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - 2026 evidence that static energy models fail under wind uncertainty (motivation for C3)."
+  threat_to_novelty: "C3 (weak)."
+  notes: "Same group: arXiv:2608.11641 (EWR, truck-assisted, conservative uncertainty margins, replayed wind logs; abstract-verified)."
+
+- id: zhang2022maritime
+  title: "Energy-Efficient Trajectory Design for UAV-Aided Maritime Data Collection in Wind"
+  authors: "Yifan Zhang; Jiangbin Lyu; Liqun Fu"
+  year: 2022
+  venue: "IEEE Transactions on Wireless Communications, vol. 21, no. 12, pp. 10871-10886"
+  doi: "10.1109/TWC.2022.3187954"
+  url: "https://doi.org/10.1109/TWC.2022.3187954"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Fixed-wing UAV."
+  propulsion_battery_model: "[abstract] Fixed-wing energy consumption with wind."
+  optimization_formulation: "[abstract] Cyclical trajectory design; hybrid offline-online: convex stochastic programming offline from wind statistics + online refinement."
+  uncertainty_treatment: "[abstract] Random wind via stochastic programming (search snippet: SAA over sampled wind scenarios; NOT VERIFIED in abstract)."
+  experimental_platform: "[abstract] Numerical results."
+  physical_validation: "[abstract] None."
+  experiments_reported: "[abstract] Adapts to random wind; exploits wind for energy savings."
+  claimed_contributions: "[abstract] HO2 design robust to wind variations."
+  limitations: "[inference] Fixed-wing; expectation not tail risk."
+  code_data_available: "NOT VERIFIED"
+  relevance: "low - Shows sample-based stochastic programming over wind for energy-efficient trajectory design."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: bird2019vertical
+  title: "Estimating the Vertical Structure of Weather-Induced Mission Costs for Small UAS"
+  authors: "John J. Bird; Scott J. Richardson; Jack W. Langelaan"
+  year: 2019
+  venue: "Sensors, vol. 19, no. 12, art. 2770"
+  doi: "10.3390/s19122770"
+  url: "https://doi.org/10.3390/s19122770"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "NOT VERIFIED"
+  propulsion_battery_model: "[abstract] Mission cost = energy per distance traveled."
+  optimization_formulation: "[abstract] None (onboard atmospheric-state modeling)."
+  uncertainty_treatment: "[abstract] Compares numerical-weather-model expected state with in-situ observations."
+  experimental_platform: "[abstract] Small UAS flight test validated against radiosondes and NWP analyses."
+  physical_validation: "[abstract] Yes."
+  experiments_reported: "[abstract] Cases where NWP-predicted mission performance cost differs from observed by more than 30%."
+  claimed_contributions: "[abstract] Onboard atmospheric model linked to mission energy cost."
+  limitations: "[inference] Fixed-wing-type cost per distance; not a planner."
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - The best verified quantitative evidence that forecast-based energy cost can be off by >30%, i.e., wind-forecast error is a first-order energy uncertainty."
+  threat_to_novelty: "none (supports motivation)."
+  notes: ""
+
+- id: achermann2024windseer
+  title: "WindSeer: real-time volumetric wind prediction over complex terrain aboard a small uncrewed aerial vehicle"
+  authors: "Florian Achermann; Thomas Stastny; Bogdan Danciu; Andrey Kolobov; Jen Jen Chung; Roland Siegwart; Nicholas Lawrance"
+  year: 2024
+  venue: "Nature Communications, vol. 15, no. 1"
+  doi: "10.1038/s41467-024-47778-4"
+  url: "https://doi.org/10.1038/s41467-024-47778-4"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "n/a"
+  propulsion_battery_model: "n/a"
+  optimization_formulation: "[abstract] None (wind prediction)."
+  uncertainty_treatment: "[abstract] Predicts low-altitude time-averaged wind from sparse noisy measurements; CFD-trained network. Error statistics NOT VERIFIED in abstract (search snippet: median relative velocity error 14.5% -> 11.5% when scoring only above 46 m)."
+  experimental_platform: "[abstract] Weather-station historical data and drone-measured wind in flight."
+  physical_validation: "[abstract] Yes."
+  experiments_reported: "[abstract] Successful prediction on real data."
+  claimed_contributions: "[abstract] Real-time onboard volumetric wind prediction."
+  limitations: "[abstract] Time-averaged wind."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Realistic source for wind-forecast error magnitudes near ground."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: gianfelice2022toronto
+  title: "Real-time Wind Predictions for Safe Drone Flights in Toronto"
+  authors: "Michael Gianfelice; Haitham Aboshosha; Tarek Ghazal"
+  year: 2022
+  venue: "Results in Engineering, vol. 15, art. 100534"
+  doi: "10.1016/j.rineng.2022.100534"
+  url: "https://doi.org/10.1016/j.rineng.2022.100534"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "n/a"
+  propulsion_battery_model: "n/a"
+  optimization_formulation: "n/a"
+  uncertainty_treatment: "[abstract] CFD coupled with meteorological data compared with weather-station measurements."
+  experimental_platform: "[abstract] Downtown Toronto CFD, 20 zones."
+  physical_validation: "[abstract] Against wind-station data."
+  experiments_reported: "[abstract] Coupled velocities within 12% RMSE and bearings within 8% RMSE for 85% of sampled data."
+  claimed_contributions: "[abstract] Real-time/forecast urban wind visualization for drone paths."
+  limitations: "[inference] Station-level validation, not along drone paths."
+  code_data_available: "NOT VERIFIED"
+  relevance: "low - Additional magnitude for forecast/CFD wind error."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: patrikar2020wind
+  title: "Wind and the City: Utilizing UAV-Based In-Situ Measurements for Estimating Urban Wind Fields"
+  authors: "Jay Patrikar; Brady G. Moon; Sebastian Scherer"
+  year: 2020
+  venue: "2020 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 1254-1260"
+  doi: "10.1109/IROS45743.2020.9340812"
+  url: "https://doi.org/10.1109/IROS45743.2020.9340812"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "n/a"
+  propulsion_battery_model: "n/a"
+  optimization_formulation: "[abstract] Particle filter for CFD inlet conditions; GP regression surrogate."
+  uncertainty_treatment: "[abstract] Online estimation of wind inlet conditions from UAV measurements."
+  experimental_platform: "[abstract] UAV at urban test site."
+  physical_validation: "[abstract] Yes."
+  experiments_reported: "[abstract] 95% CI of mean inlet estimate vs ground truth: angle -3.7 to 1.3 deg, magnitude -0.2 to 0.0 m/s."
+  claimed_contributions: "[abstract] Real-time inverse CFD inlet estimation."
+  limitations: "[inference] Estimation only."
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - Online wind estimation that could shrink forecast-error variance before/while flying; same group as Choudhry 2021."
+  threat_to_novelty: "none"
+  notes: ""
+
+# ---------------------------------------------------------------------------
+# E. Indoor airflow / fan-array experiments and datasets
+# ---------------------------------------------------------------------------
+- id: olejnik2022multifan
+  title: "An Experimental Study of Wind Resistance and Power Consumption in MAVs with a Low-Speed Multi-Fan Wind System"
+  authors: "Diana A. Olejnik; Sunyi Wang; Julien Dupeyroux; Stein Stroobants; Matej Karasek; Christophe De Wagter; Guido de Croon"
+  year: 2022
+  venue: "2022 International Conference on Robotics and Automation (ICRA), pp. 2989-2994"
+  doi: "10.1109/ICRA46639.2022.9811834"
+  url: "https://doi.org/10.1109/ICRA46639.2022.9811834"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "n/a"
+  propulsion_battery_model: "[abstract] Measured battery voltage and current in flight."
+  optimization_formulation: "n/a"
+  uncertainty_treatment: "[abstract] Steady wind 0.5-3.4 m/s and gusts modulating 1.3-3.4 m/s at 0.5, 0.25, 0.125 Hz. Search snippet (NOT VERIFIED in abstract): fan array mapped with handheld anemometer at 0.5/1/1.5 m."
+  experimental_platform: "[abstract] Low-cost open-source open-hardware multi-fan wind system; Flapper flapping-wing MAV and Crazyflie quadrotor."
+  physical_validation: "[abstract] Yes."
+  experiments_reported: "[abstract] Crazyflie power consumption stays relatively constant across wind speeds; Flapper power drops in forward flight."
+  claimed_contributions: "[abstract] Open fan-array design + power/wind-resistance experiments."
+  limitations: "[inference] Low wind speeds; tiny quadrotor whose power is weakly wind-sensitive in this range."
+  code_data_available: "[abstract] Open-source/open-hardware design (repository link NOT VERIFIED)."
+  relevance: "high - Most directly reusable indoor-airflow setup with measured wind and measured current; also a warning that at low wind speeds small-quad power may barely change, limiting the signal C3 can show."
+  threat_to_novelty: "C4 (weak): a measured-airflow + power dataset exists at small scale."
+  notes: ""
+
+- id: oconnell2022neuralfly
+  title: "Neural-Fly enables rapid learning for agile flight in strong winds"
+  authors: "Michael O'Connell; Guanya Shi; Xichen Shi; Kamyar Azizzadenesheli; Anima Anandkumar; Yisong Yue; Soon-Jo Chung"
+  year: 2022
+  venue: "Science Robotics, vol. 7, no. 66"
+  doi: "10.1126/scirobotics.abm6597"
+  url: "https://doi.org/10.1126/scirobotics.abm6597"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] Learned shared aerodynamic representation + online linear adaptation."
+  propulsion_battery_model: "[abstract] None."
+  optimization_formulation: "[abstract] Adaptive control (not trajectory optimization)."
+  uncertainty_treatment: "[abstract] Wind-specific residual in low-dimensional space adapted online."
+  experimental_platform: "[abstract] Caltech Real Weather Wind Tunnel, wind up to 12.1 m/s."
+  physical_validation: "[abstract] Yes."
+  experiments_reported: "[abstract] Smaller tracking error than nonlinear/adaptive baselines; 12 min of training data."
+  claimed_contributions: "[abstract] DAIML meta-learning + composite adaptation."
+  limitations: "[inference] Tracking not energy."
+  code_data_available: "NOT VERIFIED (dataset believed public; not checked)"
+  relevance: "medium - Reference high-end fan-array facility; benchmark for wind magnitudes."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: tagliabue2020touch
+  title: "Touch the Wind: Simultaneous Airflow, Drag and Interaction Sensing on a Multirotor"
+  authors: "Andrea Tagliabue; Aleix Paris; Suhan Kim; Regan Kubicek; Sarah Bergbreiter; Jonathan P. How"
+  year: 2020
+  venue: "2020 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 1645-1652"
+  doi: "10.1109/IROS45743.2020.9341797"
+  url: "https://doi.org/10.1109/IROS45743.2020.9341797"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "[abstract] MAV + airflow-sensor dynamics in UKF."
+  propulsion_battery_model: "[abstract] None."
+  optimization_formulation: "[abstract] UKF estimation (model-based and LSTM variants)."
+  uncertainty_treatment: "[abstract] Estimates 3D wind, drag and interaction force."
+  experimental_platform: "[abstract] Hardware experiments (fan setup NOT VERIFIED)."
+  physical_validation: "[abstract] Yes."
+  experiments_reported: "[abstract] Relative airflow estimated up to 4 m/s."
+  claimed_contributions: "[abstract] Bio-inspired airflow sensors fused for wind/drag sensing."
+  limitations: "[inference] Estimation only."
+  code_data_available: "NOT VERIFIED"
+  relevance: "low - Onboard airflow sensing option to measure realized wind in indoor tests."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: rodrigues2021dataset
+  title: "In-flight positional and energy use data set of a DJI Matrice 100 quadcopter for small package delivery"
+  authors: "Thiago A. Rodrigues; Jay Patrikar; Arnav Choudhry; Jacob Feldgoise; Vaibhav Arcot; Aradhana Gahlaut; Sophia Lau; Brady Moon; Bastian Wagner; H. Scott Matthews; Sebastian Scherer; Constantine Samaras"
+  year: 2021
+  venue: "Scientific Data, vol. 8, no. 1"
+  doi: "10.1038/s41597-021-00930-x"
+  url: "https://doi.org/10.1038/s41597-021-00930-x"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "n/a"
+  propulsion_battery_model: "[abstract] Measured voltage and current."
+  optimization_formulation: "n/a"
+  uncertainty_treatment: "[abstract] Onboard ultrasonic anemometer measures wind."
+  experimental_platform: "[abstract] DJI Matrice 100; 209 flights; 10 h 45 min; ~65 km; Apr-Oct 2019; varied speed, payload, altitude."
+  physical_validation: "[abstract] Data validated by comparing similar flights."
+  experiments_reported: "n/a (dataset)"
+  claimed_contributions: "[abstract] Large open in-flight energy dataset."
+  limitations: "[inference] Fixed delivery-style routes; no optimized trajectories; outdoor (uncontrolled) wind."
+  code_data_available: "[abstract] Yes (open dataset)."
+  relevance: "medium - Basis of Choudhry 2021; relevant to C4 and as an external dataset for calibrating wind/energy uncertainty."
+  threat_to_novelty: "C4 (partial): open energy+wind dataset exists; C4 differs only if it pairs optimized vs baseline trajectories with controlled/measured airflow."
+  notes: ""

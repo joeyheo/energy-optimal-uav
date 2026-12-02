@@ -1,0 +1,877 @@
+# Multirotor electrical power/energy models, identification, hybrid models, datasets
+# Built 2026-12-01. Evidence tags in every substantive field: [full text] | [abstract] | [publisher page] | NOT VERIFIED.
+# doi_resolved: true means the DOI was resolved via Crossref API (or DataCite API for datasets/theses/arXiv, noted in content_source).
+
+- id: leishman2006principles
+  title: "Principles of Helicopter Aerodynamics (2nd ed.)"
+  authors: ["J. Gordon Leishman"]
+  year: 2006
+  venue: "Cambridge University Press (Cambridge Aerospace Series)"
+  doi: null
+  url: null
+  peer_review: book
+  verification: {doi_resolved: false, content_source: "NOT VERIFIED - no DOI found via Crossref; bibliographic data and content from standard citation knowledge, not consulted this session", verified_on: "2026-12-01"}
+  dynamics_model: "NOT VERIFIED: rotor momentum theory (hover, axial climb/descent, Glauert forward-flight inflow), blade element and BEM theory, rotor performance"
+  propulsion_battery_model: "NOT VERIFIED: induced + profile (advance-ratio-corrected) + parasitic power; no electrical/battery modeling"
+  optimization_formulation: "none"
+  uncertainty_treatment: "none"
+  experimental_platform: "n/a (textbook; full-scale helicopter data)"
+  physical_validation: "n/a"
+  experiments_reported: "n/a"
+  claimed_contributions: "Standard reference for rotorcraft aerodynamics incl. vortex ring state (NOT VERIFIED this session)"
+  limitations: "Full-scale helicopter focus; low-Reynolds small-propeller effects and multirotor interference not covered (NOT VERIFIED)"
+  code_data_available: "n/a"
+  relevance: "high - foundational source for induced/profile/parasite power decomposition used by Liu 2017, Zeng 2019, Gong 2023, Stolaroff 2018."
+  threat_to_novelty: "none"
+  notes: "Cite for physics baseline; confirm equation numbers (profile-power factor K, VRS boundaries) from the book before quoting. Excluded from .bib (not verified)."
+
+- id: bramwell2000basic
+  title: "Basic mechanics of rotor systems and helicopter flight (chapter in Bramwell's Helicopter Dynamics, 2nd ed.)"
+  authors: ["A.R.S. Bramwell", "George Done", "David Balmford"]
+  year: 2000
+  venue: "Bramwell's Helicopter Dynamics, Butterworth-Heinemann/Elsevier, pp. 1-32"
+  doi: "10.1016/B978-075065075-5/50004-X"
+  url: "https://doi.org/10.1016/B978-075065075-5/50004-X"
+  peer_review: book
+  verification: {doi_resolved: true, content_source: "Crossref metadata only; content NOT VERIFIED", verified_on: "2026-12-01"}
+  dynamics_model: "NOT VERIFIED: helicopter rotor momentum/blade-element theory, forward-flight power"
+  propulsion_battery_model: "NOT VERIFIED"
+  optimization_formulation: "none"
+  uncertainty_treatment: "none"
+  experimental_platform: "n/a"
+  physical_validation: "n/a"
+  experiments_reported: "n/a"
+  claimed_contributions: "Standard rotorcraft dynamics text (NOT VERIFIED)"
+  limitations: "Full-scale helicopter focus (NOT VERIFIED)"
+  code_data_available: "n/a"
+  relevance: "medium - classical source of the (1+3mu^2) profile factor and forward-flight power expressions reused by UAV-communications models (Zeng 2019 cites helicopter texts for its torque coefficient [full text of Zeng])."
+  threat_to_novelty: "none"
+  notes: "Crossref lists chapter year 2000; the 2nd edition book is commonly cited as 2001."
+
+- id: russell2016wind
+  title: "Wind Tunnel and Hover Performance Test Results for Multicopter UAS Vehicles"
+  authors: ["Carl Russell", "Jaewoo Jung", "Gina Willink", "Brett Glasner"]
+  year: 2016
+  venue: "Proceedings of the AHS/Vertical Flight Society 72nd Annual Forum, pp. 1-20"
+  doi: "10.4050/F-0072-2016-11580"
+  url: "https://ntrs.nasa.gov/api/citations/20160007399/downloads/20160007399.pdf"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "full text (NASA NTRS PDF, partial read)", verified_on: "2026-12-01"}
+  dynamics_model: "Measured forces/moments vs wind speed, rotor speed, attitude [full text]"
+  propulsion_battery_model: "Electrical power measured; vehicles powered by a 3 kW Sorensen DC supply (up to 20 V, 150 A), not flight batteries [full text]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "RPM accuracy ~ +/-30 rpm stated [full text]; no model uncertainty"
+  experimental_platform: "3DR Solo, DJI Phantom 3 Advanced, 3DR Iris+, Drone America x8, SUI Endurance; isolated rotors; U.S. Army 7x10-ft wind tunnel, NASA Ames [full text]"
+  physical_validation: "Wind-tunnel measurement campaign (not a model validation) [full text]"
+  experiments_reported: "Forces, moments, electrical power vs wind speed, RPM, pitch attitude; hover tests [full text]"
+  claimed_contributions: "Addresses lack of published multicopter performance data; data intended to populate performance models [abstract]"
+  limitations: "Tethered/DC-supplied, steady conditions; no battery dynamics; no free-flight transients [full text]"
+  code_data_available: "Results in paper/NASA report; machine-readable dataset NOT VERIFIED"
+  relevance: "medium - experimental ground truth on how electrical power varies with airspeed and attitude for small multicopters; useful for priors on parasitic/induced terms."
+  threat_to_novelty: "none (C4 partially: published measured power data exists, but not trajectory-level)"
+  notes: "Iris+ (also used by Liu 2017) is among the vehicles tested."
+
+- id: longobardo2027vrs
+  title: "Experimental investigation of vortex ring state for multicopters"
+  authors: ["Giosuè Longobardo", "Alexander Heintz", "Johannes Braukmann", "C. Christian Wolf", "Jochen Raddatz", "Tommaso Astarita", "Fabrizio De Gregorio", "Anthony D. Gardner", "Markus Raffel"]
+  year: 2027
+  venue: "Aerospace Science and Technology, vol. 180, 114126 (online 2026)"
+  doi: "10.1016/j.ast.2026.114126"
+  url: "https://doi.org/10.1016/j.ast.2026.114126"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "Experimental thrust/power and stereo-PIV of SR, dual side-by-side, tandem, quadrotor configurations in VRS [abstract]"
+  propulsion_battery_model: "Thrust and power measurements (rotor level) [abstract]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "Reports thrust fluctuations [abstract]"
+  experimental_platform: "Rotor rigs (GARTEUR AG28), descent angles 40-90 deg, normalized descent rates -0.4 to -1.7 [abstract]"
+  physical_validation: "Wind-tunnel experiments [abstract]"
+  experiments_reported: "Multirotors more susceptible to VRS; mean thrust reduction up to ~25-30%; QR thrust fluctuations ~2x SR [abstract]"
+  claimed_contributions: "First systematic multirotor VRS characterization vs helicopter data [abstract]"
+  limitations: "Rig tests, not free flight; no electrical/battery effects (NOT VERIFIED beyond abstract)"
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - caveat for momentum-theory descent power and for optimizers that exploit steep descents."
+  threat_to_novelty: "none"
+  notes: "Crossref issue date Jan 2027; published online 2026."
+
+- id: zeng2019energy
+  title: "Energy Minimization for Wireless Communication With Rotary-Wing UAV"
+  authors: ["Yong Zeng", "Jie Xu", "Rui Zhang"]
+  year: 2019
+  venue: "IEEE Transactions on Wireless Communications 18(4):2329-2345"
+  doi: "10.1109/TWC.2019.2902559"
+  url: "https://arxiv.org/abs/1804.02238"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "full text (arXiv 1804.02238)", verified_on: "2026-12-01"}
+  dynamics_model: "Point-mass constant-speed segments; acceleration energy explicitly ignored [full text]"
+  propulsion_battery_model: "P(V)=P0(1+3V^2/Utip^2)+Pi(sqrt(1+V^4/4v0^4)-V^2/2v0^2)^(1/2)+0.5 d0 rho s A V^3 (profile, induced, parasite); no battery model; default params W=100 N, R=0.5 m, Utip=200 m/s, s=0.05, delta=0.012 [full text]"
+  optimization_formulation: "Trajectory/time-allocation energy minimization with communication constraints via SCA/convex approximation [full text]"
+  uncertainty_treatment: "none [full text]"
+  experimental_platform: "none (simulation) [full text]"
+  physical_validation: "none in this paper; later validated by Gao et al. 2021 [full text of Gao]"
+  experiments_reported: "Numerical simulations [full text]"
+  claimed_contributions: "Closed-form rotary-wing propulsion power model and energy-minimizing trajectory design [full text]"
+  limitations: "Single-rotor helicopter-derived parameters; no acceleration, climb, battery or electrical losses [full text]"
+  code_data_available: "none found"
+  relevance: "high - the most reused rotary-wing power model in comms/planning literature; a natural 'conventional model' baseline for C2."
+  threat_to_novelty: "none (baseline); relevant to C2 as low-fidelity comparison"
+  notes: "Barzegaran & Jafarkhani 2026 warn against applying single-rotor models to multirotors."
+
+- id: gong2023modeling
+  title: "Modeling Power Consumptions for Multirotor UAVs"
+  authors: ["Hao Gong", "Baoqi Huang", "Bing Jia", "Hansu Dai"]
+  year: 2023
+  venue: "IEEE Transactions on Aerospace and Electronic Systems 59(6):7409-7422"
+  doi: "10.1109/TAES.2023.3288846"
+  url: "https://arxiv.org/abs/2209.04128"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "full text (arXiv 2209.04128)", verified_on: "2026-12-01"}
+  dynamics_model: "Steady forward flight, vertical ascent, vertical descent; combined generic 3-D model [full text]"
+  propulsion_battery_model: "Closed-form multirotor power derived from single-rotor relations; electrical power P=V*I used as target; no battery model [full text]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "none (box plots of measured data) [full text]"
+  experimental_platform: "DJI M210; current/voltage via DJI Mobile SDK app at 10 Hz, speed at 1 Hz [full text]"
+  physical_validation: "Least-squares fit of model constants to measured speed-power data; MAE/RMSE vs binned medians (in-sample) [full text]"
+  experiments_reported: "Forward flight MAE 2.73 W (vs 13.44 W Liu-form), RMSE 4.92 vs 16.44 W; vertical MAE 7.86 vs 12.16 W, RMSE 14.24 vs 15.48 W; hover ~317 W; forward-flight power below hover for most speeds, rising above ~11 m/s [full text]"
+  claimed_contributions: "Rigorous closed-form multirotor power models for three flight statuses, experimentally confirmed [abstract]"
+  limitations: "Steady flight only; no acceleration; fit and test on same data; DJI SDK telemetry rather than independent current sensor [full text]"
+  code_data_available: "NOT VERIFIED (none found)"
+  relevance: "high - widely cited (117 citations per OpenAlex) multirotor-specific physics model with measured-current calibration."
+  threat_to_novelty: "C1 partially: physics model calibrated on measured electrical power (but in-sample, steady-state, no residual/uncertainty)."
+  notes: "Good physics backbone candidate; contrast with Liu 2017 form."
+
+- id: liu2017power
+  title: "A power consumption model for multi-rotor small unmanned aircraft systems"
+  authors: ["Zhilong Liu", "Raja Sengupta", "Alex Kurzhanskiy"]
+  year: 2017
+  venue: "2017 International Conference on Unmanned Aircraft Systems (ICUAS), pp. 310-315"
+  doi: "10.1109/ICUAS.2017.7991310"
+  url: "https://doi.org/10.1109/ICUAS.2017.7991310"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex) + secondary description in Choudhry et al. 2021 [full text]", verified_on: "2026-12-01"}
+  dynamics_model: "Helicopter-literature-derived steady-flight model (induced, profile, parasite) [abstract; component structure per Dai et al. full text]"
+  propulsion_battery_model: "Theoretical power model with parameters estimated from flight data [abstract]; battery NOT VERIFIED"
+  optimization_formulation: "none (motivated by flight planning) [abstract]"
+  uncertainty_treatment: "NOT VERIFIED"
+  experimental_platform: "3DR IRIS+ quadrotor [abstract]"
+  physical_validation: "Validated by flying IRIS+ and measuring energy [abstract]; held-out protocol NOT VERIFIED"
+  experiments_reported: "Own numbers NOT VERIFIED. As a baseline on DJI M100 held-out flights (Choudhry 2021): power MAPE 12.70%, energy RE 7.41%; random-path flights 14.05% / 9.16% [full text of Choudhry]"
+  claimed_contributions: "Power model for multirotor sUAS flight planning [abstract]"
+  limitations: "Steady flight; per Gong 2023, worse fit than Gong's model on M210 [full text of Gong]"
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - the standard physics baseline in energy-model benchmarking (Choudhry, Gong, Dai)."
+  threat_to_novelty: "C1 partially (calibrated physics model with measured energy), but older, steady-state, no residual/uncertainty."
+  notes: "Companion: Liu, Kurzhanskiy, Sengupta, SICE 2017, energy-based optimal control (DOI 10.23919/SICE.2017.8105434, Crossref search hit, not otherwise examined)."
+
+- id: dorling2017vehicle
+  title: "Vehicle Routing Problems for Drone Delivery"
+  authors: ["Kevin Dorling", "Jordan Heinrichs", "Geoffrey G. Messier", "Sebastian Magierowski"]
+  year: 2017
+  venue: "IEEE Transactions on Systems, Man, and Cybernetics: Systems 47(1):70-85"
+  doi: "10.1109/TSMC.2016.2582745"
+  url: "https://arxiv.org/abs/1608.02305"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex); model form via Muli et al. 2022 [full text]", verified_on: "2026-12-01"}
+  dynamics_model: "Hover-power (momentum theory) based [abstract; Muli full text]"
+  propulsion_battery_model: "Energy approximately linear in payload and battery weight [abstract]"
+  optimization_formulation: "Multi-trip VRP MILPs; simulated annealing [abstract]"
+  uncertainty_treatment: "none [abstract]"
+  experimental_platform: "NOT VERIFIED (multirotor used for validation)"
+  physical_validation: "Energy model 'experimentally validated' [abstract]"
+  experiments_reported: "On M100 data (Muli 2022): avg RMSE 365.17, MAE 18.34 [full text of Muli]"
+  claimed_contributions: "Drone-delivery VRPs with payload/battery-aware energy [abstract]"
+  limitations: "Hover-only; cannot represent forward flight or acceleration [Muli full text]"
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - widely used low-fidelity model in routing; baseline for C2."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: stolaroff2018energy
+  title: "Energy use and life cycle greenhouse gas emissions of drones for commercial package delivery"
+  authors: ["Joshuah K. Stolaroff", "Constantine Samaras", "Emma R. O'Neill", "Alia Lubers", "Alexandra S. Mitchell", "Daniel Ceperley"]
+  year: 2018
+  venue: "Nature Communications 9:409"
+  doi: "10.1038/s41467-017-02411-5"
+  url: "https://doi.org/10.1038/s41467-017-02411-5"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "full text (Nature OA PDF, partial read)", verified_on: "2026-12-01"}
+  dynamics_model: "Steady forward flight, momentum theory with induced velocity solved implicitly; parasitic drag [full text]"
+  propulsion_battery_model: "Thrust-velocity power model with power-transfer efficiency; battery as specific energy (540 kJ/kg LiPo) with reserve factor [full text]"
+  optimization_formulation: "none (LCA)"
+  uncertainty_treatment: "Scenario/sensitivity analysis [full text]"
+  experimental_platform: "Quadcopter 'test unit' (model NOT VERIFIED in my extraction); also fixed-wing 3DR Aero-M campaign [full text]"
+  physical_validation: "Measured energy for 1073 flight segments used to validate and calibrate the model [full text]"
+  experiments_reported: "Energy per distance vs velocity measured vs models; practical range ~4 km [full text/abstract]"
+  claimed_contributions: "Energy/GHG of drone delivery; calibrated energy model [abstract]"
+  limitations: "Steady flight; LCA focus; model on M100 data (Muli 2022): avg RMSE 291.66 [full text of Muli]"
+  code_data_available: "Model implemented in R per paper (availability NOT VERIFIED)"
+  relevance: "medium - classic calibrated physics model; baseline."
+  threat_to_novelty: "C1 marginally (calibrated on measured flights, steady state)."
+  notes: ""
+
+- id: zhang2021energy
+  title: "Energy consumption models for delivery drones: A comparison and assessment"
+  authors: ["Juan Zhang", "James F. Campbell", "Donald C. Sweeney II", "Andrea C. Hupman"]
+  year: 2021
+  venue: "Transportation Research Part D: Transport and Environment 90:102668"
+  doi: "10.1016/j.trd.2020.102668"
+  url: "https://doi.org/10.1016/j.trd.2020.102668"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (Semantic Scholar)", verified_on: "2026-12-01"}
+  dynamics_model: "Review/classification of drone energy models [abstract]"
+  propulsion_battery_model: "Multiple (reviewed) [abstract]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "Comparison of model variation [abstract]"
+  experimental_platform: "none (review) [abstract]"
+  physical_validation: "none [abstract]"
+  experiments_reported: "Documents 'very wide variations' in modeled energy rates due to model scope, drone design, assumed operations; specific numbers NOT VERIFIED [abstract]"
+  claimed_contributions: "Uniform framework to compare drone energy models; calls for empirical research [abstract]"
+  limitations: "Review; no new measurements [abstract]"
+  code_data_available: "n/a"
+  relevance: "high - canonical evidence that conventional models disagree widely; motivates C1/C2."
+  threat_to_novelty: "none"
+  notes: "Corrigendum DOI 10.1016/j.trd.2023.103609 (Crossref search hit)."
+
+- id: beigi2023overview
+  title: "An Overview of Drone Energy Consumption Factors and Models"
+  authors: ["Pedram Beigi", "Mohammad Sadra Rajabi", "Sina Aghakhani"]
+  year: 2023
+  venue: "Handbook of Smart Energy Systems, Springer, pp. 529-548"
+  doi: "10.1007/978-3-030-97940-9_200"
+  url: "https://arxiv.org/abs/2206.10775"
+  peer_review: book
+  verification: {doi_resolved: true, content_source: "full text (arXiv 2206.10775 preprint version; DataCite-verified arXiv DOI)", verified_on: "2026-12-01"}
+  dynamics_model: "Survey [full text]"
+  propulsion_battery_model: "Survey of factors: design, environment, dynamics, delivery operations [full text]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "none"
+  experimental_platform: "none"
+  physical_validation: "none"
+  experiments_reported: "none"
+  claimed_contributions: "Overview of factors and models [full text]"
+  limitations: "Narrative survey; no quantitative comparison [full text]"
+  code_data_available: "n/a"
+  relevance: "low - background survey requested by the user."
+  threat_to_novelty: "none"
+  notes: "Earlier living-reference version DOI 10.1007/978-3-030-72322-4_200-1 (2022)."
+
+- id: abeywickrama2018comprehensive
+  title: "Comprehensive Energy Consumption Model for Unmanned Aerial Vehicles, Based on Empirical Studies of Battery Performance"
+  authors: ["Hasini Viranga Abeywickrama", "Beeshanga Abewardana Jayawickrama", "Ying He", "Eryk Dutkiewicz"]
+  year: 2018
+  venue: "IEEE Access 6:58383-58394"
+  doi: "10.1109/ACCESS.2018.2875040"
+  url: "https://doi.org/10.1109/ACCESS.2018.2875040"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "Activity-based (hover, climb, horizontal, communication) empirical model [abstract]"
+  propulsion_battery_model: "Empirical battery-usage measurements per activity [abstract]"
+  optimization_formulation: "none (for mission planning) [abstract]"
+  uncertainty_treatment: "NOT VERIFIED"
+  experimental_platform: "NOT VERIFIED"
+  physical_validation: "Empirical battery-performance studies [abstract]"
+  experiments_reported: "NOT VERIFIED"
+  claimed_contributions: "Complete energy model from empirical battery studies [abstract]"
+  limitations: "Empirical, platform-specific (NOT VERIFIED beyond abstract)"
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - early empirical measured-energy model."
+  threat_to_novelty: "C1 marginally"
+  notes: ""
+
+- id: alyassi2023autonomous
+  title: "Autonomous Recharging and Flight Mission Planning for Battery-Operated Autonomous Drones"
+  authors: ["Rashid Alyassi", "Majid Khonji", "Areg Karapetyan", "Sid Chi-Kin Chau", "Khaled Elbassioni", "Chien-Ming Tseng"]
+  year: 2023
+  venue: "IEEE Transactions on Automation Science and Engineering 20(2):1034-1046"
+  doi: "10.1109/TASE.2022.3175565"
+  url: "https://arxiv.org/abs/1703.10049"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "full text (arXiv 1703.10049 latest version = journal version)", verified_on: "2026-12-01"}
+  dynamics_model: "Regression on velocity, acceleration, mass, wind features [full text]"
+  propulsion_battery_model: "Nine-term regression power model trained per drone [full text]"
+  optimization_formulation: "Multi-criteria asymmetric TSP with recharging; approximation algorithm with guarantees [abstract]"
+  uncertainty_treatment: "none [full text]"
+  experimental_platform: "3DR Solo, DJI Matrice 100, DJI Matrice 600 Pro [full text]"
+  physical_validation: "Model 'within 5% deviation error, as validated on three different drones'; real-world experiments of planning system [full text/abstract]"
+  experiments_reported: "Hover/horizontal/vertical, payload, wind experiments; on M100 data (Muli 2022) Tseng model avg RMSE 131.38, best of five fundamental models [full text]"
+  claimed_contributions: "ML energy model + provably efficient tour planning [abstract]"
+  limitations: "Black-box regression; per-drone; no uncertainty [full text]"
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - the 'Tseng model' cited by the user; empirical measured-energy model linked to planning."
+  threat_to_novelty: "C1 partially (measured-energy regression), C2 marginally (model used in planning)."
+  notes: "Original 2017 arXiv title 'Flight tour planning with recharging optimization for battery-operated autonomous drones'."
+
+- id: prasetia2019mission
+  title: "Mission-Based Energy Consumption Prediction of Multirotor UAV"
+  authors: ["Alex S. Prasetia", "Rong-Jong Wai", "Yi-Lun Wen", "Yu-Kai Wang"]
+  year: 2019
+  venue: "IEEE Access 7:33055-33063"
+  doi: "10.1109/ACCESS.2019.2903644"
+  url: "https://doi.org/10.1109/ACCESS.2019.2903644"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "Movement-segmented black-box (incl. acceleration/deceleration of horizontal moves) [abstract]"
+  propulsion_battery_model: "Elastic Net regression on flight-log features [abstract]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "none [abstract]"
+  experimental_platform: "Custom hexarotor, ArduPilot/Mission Planner [abstract]"
+  physical_validation: "Tested on two flight patterns (surveillance-like) [abstract]"
+  experiments_reported: "98.773% mean energy accuracy for missions from takeoff to RTL [abstract]"
+  claimed_contributions: "Mission-based black-box energy prediction [abstract]"
+  limitations: "Black box; platform-specific; small test set (NOT VERIFIED beyond abstract)"
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - early measured-log data-driven model including accelerations."
+  threat_to_novelty: "C1 marginally"
+  notes: ""
+
+- id: chan2020procedure
+  title: "A procedure for power consumption estimation of multi-rotor unmanned aerial vehicle"
+  authors: ["C. W. Chan", "T. Y. Kam"]
+  year: 2020
+  venue: "Journal of Physics: Conference Series 1509:012015"
+  doi: "10.1088/1742-6596/1509/1/012015"
+  url: "https://iopscience.iop.org/article/10.1088/1742-6596/1509/1/012015/pdf"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "Component-level power estimation for mission maneuvers [abstract]"
+  propulsion_battery_model: "Propeller system and electric parts power evaluated systematically [abstract]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "NOT VERIFIED"
+  experimental_platform: "Composite (carbon/epoxy truss) multirotor UAV built by authors [abstract]"
+  physical_validation: "Experiments to verify predictions plus flight tests [abstract]"
+  experiments_reported: "NOT VERIFIED (numbers not in abstract)"
+  claimed_contributions: "Procedure for estimating power consumption of a composite UAV [abstract]"
+  limitations: "Conference paper; quantitative accuracy NOT VERIFIED"
+  code_data_available: "NOT VERIFIED"
+  relevance: "low - requested by user; component-based procedure."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: gao2021energy
+  title: "Energy model for UAV communications: Experimental validation and model generalization"
+  authors: ["Ning Gao", "Yong Zeng", "Jian Wang", "Di Wu", "Chaoyue Zhang", "Qingheng Song", "Jachen Qian", "Shi Jin"]
+  year: 2021
+  venue: "China Communications 18(7):253-264"
+  doi: "10.23919/JCC.2021.07.020"
+  url: "https://arxiv.org/abs/2005.01305"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "full text (arXiv 2005.01305)", verified_on: "2026-12-01"}
+  dynamics_model: "Straight-and-level flight; heuristic extension to 2-D flight incl. acceleration [full text]"
+  propulsion_battery_model: "Zeng 2019 closed-form model fitted by least squares; model-free DNN cross-check [full text]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "none [full text]"
+  experimental_platform: "Custom quadrotor (14-inch props, KV460 motors); battery current/voltage logged [full text]"
+  physical_validation: "~12,000 valid power-speed points; circular level flight to validate heuristic model [full text]"
+  experiments_reported: "Fitted curve matches theoretical shape; straight-level power ~350-500 W [full text]"
+  claimed_contributions: "First experimental validation of rotary-wing closed-form model; heuristic model for 2-D flight [abstract]"
+  limitations: "Acceleration phases removed from straight-flight fit; heuristic acceleration model validated only on circles [full text]"
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - direct measured-current calibration of the Zeng model; shows closed-form models lack acceleration terms."
+  threat_to_novelty: "C1 partially (physics calibration on measured current; no held-out/uncertainty)."
+  notes: ""
+
+- id: barzegaran2026uav
+  title: "UAV Energy Consumption Models for Wireless Systems Research: Model Selection and Misconceptions"
+  authors: ["Mohammadreza Barzegaran", "Hamid Jafarkhani"]
+  year: 2026
+  venue: "arXiv 2605.14116 (accepted to IEEE Communications Magazine per manuscript header)"
+  doi: "10.48550/arXiv.2605.14116"
+  url: "https://arxiv.org/abs/2605.14116"
+  peer_review: preprint
+  verification: {doi_resolved: true, content_source: "full text (arXiv); DOI resolved via DataCite", verified_on: "2026-12-01"}
+  dynamics_model: "Survey by UAV type and flight phase [full text]"
+  propulsion_battery_model: "Reviews tractable physics models; excludes data-driven and overly complex models [abstract]"
+  optimization_formulation: "Model-selection flowchart for wireless trajectory optimization [full text]"
+  uncertainty_treatment: "none"
+  experimental_platform: "none"
+  physical_validation: "none"
+  experiments_reported: "Illustrations: altitude-independent takeoff models underestimate energy (4 kg MRUAV, 100 Wh battery; slower ascent raises takeoff consumption to ~36%); piecewise-level approximation of climb/descent introduces large errors [full text]"
+  claimed_contributions: "First catalogue of common misconceptions in UAV energy-model use [full text]"
+  limitations: "Excludes data-driven models; comms-oriented [abstract]"
+  code_data_available: "n/a"
+  relevance: "medium - recent, authoritative statement of where conventional models fail (takeoff, climb/descent, SRUAV vs MRUAV)."
+  threat_to_novelty: "none (supports C2 motivation)"
+  notes: ""
+
+- id: muli2022comparative
+  title: "A Comparative Study on Energy Consumption Models for Drones"
+  authors: ["Carlos Muli", "Sangyoung Park", "Mingming Liu"]
+  year: 2022
+  venue: "Lecture Notes in Computer Science (Springer), pp. 199-210"
+  doi: "10.1007/978-3-031-20936-9_16"
+  url: "https://arxiv.org/abs/2206.01609"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "full text (arXiv 2206.01609)", verified_on: "2026-12-01"}
+  dynamics_model: "Five fundamental steady-level models + LSTM [full text]"
+  propulsion_battery_model: "D'Andrea, Dorling, Stolaroff, Kirchstein, Tseng; LSTM data-driven [full text]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "none [full text]"
+  experimental_platform: "DJI M100 open dataset (Rodrigues 2021), 195 flights, 28 features [full text]"
+  physical_validation: "Comparison against measured power [full text]"
+  experiments_reported: "Avg RMSE/MAE: D'Andrea 745.95/21.77; D'Andrea+headwind 919.20/23.75; Dorling 365.17/18.34; Stolaroff 291.66/16.24; Kirchstein 275.82/13.87; Tseng 131.38/9.53; LSTM 36.28/4.91 [full text]"
+  claimed_contributions: "Benchmark of classic models vs LSTM on real data; sensitivity analysis [full text]"
+  limitations: "Units/metric definitions unclear in extracted text; 5-fold CV grouping (per flight vs per sample) NOT VERIFIED [full text]"
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - quantifies model disagreement on measured data."
+  threat_to_novelty: "C1 partially (data-driven benchmark); supports C2 motivation."
+  notes: "Treat absolute error values cautiously (MAE << RMSE oddity)."
+
+- id: bauersfeld2022range
+  title: "Range, Endurance, and Optimal Speed Estimates for Multicopters"
+  authors: ["Leonard Bauersfeld", "Davide Scaramuzza"]
+  year: 2022
+  venue: "IEEE Robotics and Automation Letters 7(2):2953-2960"
+  doi: "10.1109/LRA.2022.3145063"
+  url: "https://arxiv.org/abs/2109.04741"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "full text (arXiv 2109.04741)", verified_on: "2026-12-01"}
+  dynamics_model: "BEM aerodynamics (incl. VRS handling) + body drag; momentum theory for hover [full text]"
+  propulsion_battery_model: "Graybox motor efficiency eta_M(Omega) identified on 44 motor-prop pairs (typical ~75%); OTC Thevenin battery with 3rd-order OCV(E) and R0(P, C) identified on 10 packs (~5000 s data) [full text]"
+  optimization_formulation: "Range/endurance/optimal-speed estimation; pen-and-paper algorithm [full text]"
+  uncertainty_treatment: "none [full text]"
+  experimental_platform: "Custom 752 g 6-inch quadrotor, 2400 KV motors, 5.1-inch props, 4S 1.8 Ah; 25x25x8 m mocap arena [full text]"
+  physical_validation: "Bench-identified model (not tuned on flight data) predicts onboard-logged flight power and battery voltage [full text]"
+  experiments_reported: "Battery 43.1 mV/cell RMSE (1.3%); BEM on aggressive flights: thrust RMSE 0.91 N, mean power error 33 W (2.7% of peak); circle flights: 2.5% RMSE power, specific-energy minimum matches; voltage RMSE 60.8 mV on agile + 6 m/s circle [full text]"
+  claimed_contributions: "First range/endurance/optimal-speed estimation for general multicopters [abstract]"
+  limitations: "Single platform flight validation; no learned residual; no uncertainty; indoor; power-logging method NOT VERIFIED [full text]"
+  code_data_available: "NOT VERIFIED (no release found)"
+  relevance: "high - strongest prior for C1's physics calibration on a small indoor platform including agile flight."
+  threat_to_novelty: "C1 strongly (physics electrical model validated on measured flight power/voltage); weakens 'small indoor/aggressive' as a gap; C2 partially (optimal speed validated)."
+  notes: "Must be the primary physics baseline for C1."
+
+- id: rodrigues2021inflight
+  title: "In-flight positional and energy use data set of a DJI Matrice 100 quadcopter for small package delivery"
+  authors: ["Thiago A. Rodrigues", "Jay Patrikar", "Arnav Choudhry", "Jacob Feldgoise", "Vaibhav Arcot", "Aradhana Gahlaut", "Sophia Lau", "Brady Moon", "Bastian Wagner", "H. Scott Matthews", "Sebastian Scherer", "Constantine Samaras"]
+  year: 2021
+  venue: "Scientific Data 8:155"
+  doi: "10.1038/s41597-021-00930-x"
+  url: "https://arxiv.org/abs/2103.13313"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "full text (arXiv 2103.13313); dataset DOI 10.1184/R1/12683453 resolved via DataCite (CC BY 4.0)", verified_on: "2026-12-01"}
+  dynamics_model: "n/a (dataset)"
+  propulsion_battery_model: "Measured battery voltage/current immediately after battery (Mauch PL-200, <=200 A, <=33 V) [full text]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "Repeatability checks across flights with same parameters [full text]"
+  experimental_platform: "DJI Matrice 100, 3680/3930/4180 g takeoff mass, TB48D 4500 mAh; FT205 anemometer (10 Hz); GNSS/IMU; Penn Hills, PA [full text]"
+  physical_validation: "n/a (data quality validated by comparing repeated flights) [full text]"
+  experiments_reported: "209 flights (195 triangular-route over altitudes 25-100 m, speeds 4-12 m/s, payload 0/250/500 g; 14 hover/idle), 10 h 45 min, ~5 Hz synchronized [full text]"
+  claimed_contributions: "Large open in-flight energy dataset for delivery-drone energy modeling [abstract]"
+  limitations: "Outdoor steady triangular routes; ~5 Hz; single platform; no motor RPM; few aggressive maneuvers [full text]"
+  code_data_available: "Data: https://doi.org/10.1184/R1/12683453 (CC BY 4.0); code BSD at bitbucket.org/castacks [full text + DataCite]"
+  relevance: "high - de facto open benchmark used by Choudhry, Muli, Dai, Pang, Rodrigues 2022."
+  threat_to_novelty: "C4 strongly (open measured-current multirotor energy dataset exists)."
+  notes: "Flight-count inconsistencies across users: Choudhry says 10 'random' flights; Dai says 279 flights; Pang retains 188 of 209."
+
+- id: rodrigues2022drone
+  title: "Drone flight data reveal energy and greenhouse gas emissions savings for very small package delivery"
+  authors: ["Thiago A. Rodrigues", "Jay Patrikar", "Natalia L. Oliveira", "H. Scott Matthews", "Sebastian Scherer", "Constantine Samaras"]
+  year: 2022
+  venue: "Patterns 3(8):100569"
+  doi: "10.1016/j.patter.2022.100569"
+  url: "https://doi.org/10.1016/j.patter.2022.100569"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "First-principles analysis + ML per phase (takeoff, cruise, landing) [abstract]"
+  propulsion_battery_model: "Energy model fit to measured M100 data [abstract]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "NOT VERIFIED"
+  experimental_platform: "DJI M100, 188 flights [abstract]"
+  physical_validation: "Empirical model from measured flights [abstract]"
+  experiments_reported: "~0.08 MJ/km for 0.5 kg package; 0.33 MJ/package; up to 94% lower than conventional modes [abstract]"
+  claimed_contributions: "Open energy model and coefficients from flight data [abstract]"
+  limitations: "Delivery-route steady flights; split protocol NOT VERIFIED"
+  code_data_available: "Open model and coefficients claimed [abstract]"
+  relevance: "medium - hybrid first-principles + ML on measured current."
+  threat_to_novelty: "C1 partially"
+  notes: ""
+
+- id: michel2022modeling
+  title: "Modeling and validation of electric multirotor unmanned aerial vehicle system energy dynamics"
+  authors: ["Nicolas Michel", "Peng Wei", "Zhaodan Kong", "Anish Kumar Sinha", "Xinfan Lin"]
+  year: 2022
+  venue: "eTransportation 12:100173"
+  doi: "10.1016/j.etran.2022.100173"
+  url: "https://doi.org/10.1016/j.etran.2022.100173"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex); full text blocked", verified_on: "2026-12-01"}
+  dynamics_model: "Rigid-body dynamics coupled to rotor aerodynamics [abstract]"
+  propulsion_battery_model: "Rotor-propeller aerodynamics + motor and motor-controller electro-mechanics + battery electrical dynamics, integrated system model [abstract]"
+  optimization_formulation: "none (motivates model-based planning/control) [abstract]"
+  uncertainty_treatment: "NOT VERIFIED"
+  experimental_platform: "NOT VERIFIED"
+  physical_validation: "Parameterized and validated by component and vehicle experiments [abstract]"
+  experiments_reported: "Shows battery dynamics impact propulsion, rotor inflow aerodynamics shift optimal cruise velocity, energy-efficiency breakdown by subsystem [abstract]; error numbers NOT VERIFIED"
+  claimed_contributions: "System-level multiphysics energy model, missing in prior literature [abstract]"
+  limitations: "NOT VERIFIED"
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - most complete multiphysics electrical-energy model with vehicle validation."
+  threat_to_novelty: "C1 strongly (physics electrical model validated on vehicle); C2 partially (shows model fidelity changes optimal cruise speed)."
+  notes: "Obtain full text to extract validation errors."
+
+- id: michel2019multiphysical
+  title: "Multiphysical Modeling of Energy Dynamics for Multirotor Unmanned Aerial Vehicles"
+  authors: ["Nicolas Michel", "Anish Kumar Sinha", "Zhaodan Kong", "Xinfan Lin"]
+  year: 2019
+  venue: "2019 International Conference on Unmanned Aircraft Systems (ICUAS), pp. 738-747"
+  doi: "10.1109/ICUAS.2019.8797747"
+  url: "https://doi.org/10.1109/ICUAS.2019.8797747"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "First-principles sub-models integrated via input-output coupling [abstract]"
+  propulsion_battery_model: "Rotor, motor/ESC, battery, rigid body [abstract]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "none [abstract]"
+  experimental_platform: "NOT VERIFIED"
+  physical_validation: "NOT VERIFIED (abstract describes simulation insights)"
+  experiments_reported: "Battery voltage can drop 16% over a flight -> 14% rotor-speed decrease and 24% thrust/torque decline at same command [abstract]"
+  claimed_contributions: "System-level coupled model [abstract]"
+  limitations: "Precursor; validation in 2022 journal version"
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - quantifies battery-sag coupling relevant to residual design."
+  threat_to_novelty: "C1 partially"
+  notes: ""
+
+- id: jacewicz2022quadrotor
+  title: "Quadrotor Model for Energy Consumption Analysis"
+  authors: ["Mariusz Jacewicz", "Marcin Żugaj", "Robert Głębocki", "Przemysław Bibik"]
+  year: 2022
+  venue: "Energies 15(19):7136"
+  doi: "10.3390/en15197136"
+  url: "https://doi.org/10.3390/en15197136"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "full text (MDPI OA PDF)", verified_on: "2026-12-01"}
+  dynamics_model: "6-DOF quadrotor with autopilot model; thrust correction factors from FLIGHTLAB for forward flight [full text]"
+  propulsion_battery_model: "Simscape Electrical battery block in Simulink; coulomb-counting SOC [full text]"
+  optimization_formulation: "none (suggests coverage path planning use) [abstract]"
+  uncertainty_treatment: "Monte-Carlo simulation over model-parameter uncertainty; 95% CIs of segment energies [full text]"
+  experimental_platform: "Medium-class 4.689 kg ArduPilot quadrotor, outdoor windy conditions [full text]"
+  physical_validation: "Two flights (Case 1 short, Case 2 long-duration) compared with simulation [full text]"
+  experiments_reported: "Case 2 energy measured 537.063 kJ vs simulated 549.711 kJ (~+2.4%); state RMSE/TIC table; segment energies N-S 14.71 kJ, E-W 22.46 kJ, turn 5.14 kJ (real means) [full text]"
+  claimed_contributions: "Energy-aware dynamic model design method with validation and MC analysis [abstract]"
+  limitations: "Only two validation flights; voltage/current disparities from time-varying internal resistance [full text]"
+  code_data_available: "Flight logs (TLOG/BIN) as supplementary; simulation on request [full text]"
+  relevance: "high - MATLAB/Simulink/Simscape-based calibrated energy model; directly comparable to a MathWorks-challenge project."
+  threat_to_novelty: "C1 partially (physics electrical model vs measured flight energy, with MC parameter uncertainty)."
+  notes: "Companion: Głębocki, Żugaj, Jacewicz 2022, Archive of Mechanical Engineering, DOI 10.24425/ame.2022.144075 (Crossref search hit)."
+
+- id: forster2015system
+  title: "System Identification of the Crazyflie 2.0 Nano Quadrocopter"
+  authors: ["Julian Förster"]
+  year: 2015
+  venue: "ETH Zurich (thesis, Research Collection)"
+  doi: "10.3929/ethz-b-000214143"
+  url: "http://hdl.handle.net/20.500.11850/214143"
+  peer_review: thesis
+  verification: {doi_resolved: true, content_source: "DataCite metadata only; content NOT VERIFIED", verified_on: "2026-12-01"}
+  dynamics_model: "NOT VERIFIED (Crazyflie 2.0 thrust/torque coefficient identification is the commonly cited content)"
+  propulsion_battery_model: "NOT VERIFIED"
+  optimization_formulation: "none"
+  uncertainty_treatment: "NOT VERIFIED"
+  experimental_platform: "Crazyflie 2.0 (per title)"
+  physical_validation: "NOT VERIFIED"
+  experiments_reported: "NOT VERIFIED"
+  claimed_contributions: "NOT VERIFIED"
+  limitations: "Thesis type (bachelor/semester) NOT VERIFIED"
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - standard parameter source for Crazyflie-class simulation; relevant if C1 targets a nano platform."
+  threat_to_novelty: "none (no electrical energy model known; NOT VERIFIED)"
+  notes: "Rights: InC-NC per DataCite."
+
+- id: fossoy2025estimation
+  title: "Estimation of Future Power Consumption for UAVs"
+  authors: ["Synne Fossøy", "Mark Haring", "Aleksander Simonsen", "Esten Ingar Grøtli"]
+  year: 2025
+  venue: "2025 IEEE Intelligent Vehicles Symposium (IV), pp. 1121-1126"
+  doi: "10.1109/IV64158.2025.11097689"
+  url: "https://hdl.handle.net/11250/5329098"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "full text (FFI-hosted PDF)", verified_on: "2026-12-01"}
+  dynamics_model: "Lightweight physics model with linear acceleration, velocity and air-relative quadratic drag [full text]"
+  propulsion_battery_model: "Power model parameters identified from measured power; no battery model [full text]"
+  optimization_formulation: "Least-squares synthetic wind estimation over 3000-sample (5 min) window [full text]"
+  uncertainty_treatment: "none [full text]"
+  experimental_platform: "'Flamingo' outdoor quadcopter with PX4-type stack and MAVLink logging [full text]"
+  physical_validation: "Predicted vs measured power on outdoor racetrack datasets [full text]"
+  experiments_reported: "Qualitative plots; no aggregate error metric found in extracted text [full text]"
+  claimed_contributions: "Acceleration-aware physics model + wind estimation for future power prediction [abstract]"
+  limitations: "Qualitative validation; few datasets; no uncertainty [full text]"
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - one of few physics models with acceleration term validated on measured power."
+  threat_to_novelty: "C1 partially (acceleration-aware physics power on measured data)."
+  notes: ""
+
+- id: pang2026enhancing
+  title: "Enhancing Operational Safety for Urban Air Mobility: A Wind-Resilient Energy Estimation Framework for Unmanned Aerial Vehicles"
+  authors: ["Jianying Pang", "Xuedong Liang", "Zhentang Liang"]
+  year: 2026
+  venue: "Drones 10(5):337"
+  doi: "10.3390/drones10050337"
+  url: "https://doi.org/10.3390/drones10050337"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "full text (MDPI OA PDF)", verified_on: "2026-12-01"}
+  dynamics_model: "Body-frame wind projection (axial/lateral) via quaternion heading [full text]"
+  propulsion_battery_model: "Induced-power baseline + cubic axial-wind and quadratic lateral-wind terms; closed-form regression [full text]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "Repeated holdout (200 repetitions) distribution of errors [full text]"
+  experimental_platform: "DJI M100 open dataset; 188 of 209 flights retained [full text]"
+  physical_validation: "Flight-level stratified repeated holdout (~149 train flights per split) [full text]"
+  experiments_reported: "Cruise-phase RMSE -15.9%, MSE -29.7% vs induced-power baseline; larger gains when wind > 6 m/s; baseline residuals ~quadratic in wind components [full text/abstract]"
+  claimed_contributions: "Physics-informed wind decomposition for cruise power prediction [abstract]"
+  limitations: "Cruise-phase, flight-level aggregates (not time-resolved); single dataset [full text]"
+  code_data_available: "Preprocessing pipeline described to reconstruct the 188x16 matrix [full text]"
+  relevance: "high - recent physics-informed model with per-flight held-out evaluation on measured current."
+  threat_to_novelty: "C1 partially (physics-informed + held-out flights; no GP residual/time-resolved uncertainty)."
+  notes: ""
+
+- id: choudhry2021cvar
+  title: "CVaR-based Flight Energy Risk Assessment for Multirotor UAVs using a Deep Energy Model"
+  authors: ["Arnav Choudhry", "Brady Moon", "Jay Patrikar", "Constantine Samaras", "Sebastian Scherer"]
+  year: 2021
+  venue: "2021 IEEE International Conference on Robotics and Automation (ICRA), pp. 262-268"
+  doi: "10.1109/ICRA48506.2021.9561658"
+  url: "https://arxiv.org/abs/2105.15189"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "full text (arXiv 2105.15189)", verified_on: "2026-12-01"}
+  dynamics_model: "Path-following simulation with additive wind disturbance [full text]"
+  propulsion_battery_model: "TCN (b-TCN ~76k params; s-TCN ~5k) power model on time-varying + time-invariant features; LSTM compared [full text]"
+  optimization_formulation: "Risk assessment (not optimization): CVaR of MC energy distribution before take-off [full text]"
+  uncertainty_treatment: "Monte-Carlo forward simulations with constant wind + Dryden turbulence -> energy distribution -> VaR/CVaR [full text]"
+  experimental_platform: "DJI M100 dataset (Rodrigues 2021) [full text]"
+  physical_validation: "Per-flight 60:20:20 split: 114/38/37 flights; random-path flights only in test [full text]"
+  experiments_reported: "Test flights: b-TCN MAPE 9.06%, energy RE 5.12% vs Liu 12.70%/7.41%; random-path flights b-TCN 10.38%/7.38% vs Liu 14.05%/9.16%; 29% improvement claim [full text]"
+  claimed_contributions: "Deep energy model without flight-phase segregation; CVaR-based flight energy risk [abstract/full text]"
+  limitations: "Pure black box; uncertainty only from wind sampling (no epistemic model uncertainty, no interval calibration reported); delivery-route data [full text]"
+  code_data_available: "Code: https://git.io/cvar-risk [full text]"
+  relevance: "high - closest combined competitor to C1 (data-driven measured-current model, held-out flights) and C3 (CVaR)."
+  threat_to_novelty: "C1 partially, C3 strongly (CVaR energy risk), C4 partially (uses open dataset)."
+  notes: "Use as baseline; frame C3 as chance/CVaR-constrained optimization with calibrated model uncertainty, not risk assessment."
+
+- id: dai2024data
+  title: "Data-efficient modeling for power consumption estimation of quadrotor operations using ensemble learning"
+  authors: ["Wei Dai", "Mingcheng Zhang", "Kin Huat Low"]
+  year: 2024
+  venue: "Aerospace Science and Technology 144:108791"
+  doi: "10.1016/j.ast.2023.108791"
+  url: "https://arxiv.org/abs/2205.10997"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "full text (arXiv 2205.10997 preprint)", verified_on: "2026-12-01"}
+  dynamics_model: "n/a (data-driven)"
+  propulsion_battery_model: "Stacking ensemble: RF + XGBoost base models, linear meta-model; EN, MLP also tested [full text]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "Empirical error distribution only (sigma 56.7 W) [full text]"
+  experimental_platform: "DJI Mavic Pro, DJI Inspire (DJI logs, V/I at 1 Hz), DJI M100 dataset (5 Hz) [full text]"
+  physical_validation: "Model selection on random 70/30 sample-level split (3000 samples per aircraft); comparison on 233 train / 56 test M100 flights [full text]"
+  experiments_reported: "~80% errors within +/-sigma, ~95% within +/-2sigma; 82.8% of flights within +/-2000 J (<0.5% of 467,856 J battery); outperforms Hong MLP and Choudhry TCN on M100 [full text]"
+  claimed_contributions: "More accurate and data-efficient power model [abstract]"
+  limitations: "Sample-level random split in model selection (leakage risk); DJI onboard sensors noted as inaccurate; states 279 M100 flights (conflicts with 209) [full text]"
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - strong data-driven competitor; illustrates split/leakage issues."
+  threat_to_novelty: "C1 partially (data-driven measured-power model, flight-level test)."
+  notes: "Journal version may differ from arXiv v1."
+
+- id: hong2021least
+  title: "Least-Energy Path Planning With Building Accurate Power Consumption Model of Rotary Unmanned Aerial Vehicle"
+  authors: ["Dooyoung Hong", "Seonhoon Lee", "Young Hoo Cho", "Donkyu Baek", "Jaemin Kim", "Naehyuck Chang"]
+  year: 2020
+  venue: "IEEE Transactions on Vehicular Technology 69(12):14803-14817"
+  doi: "10.1109/TVT.2020.3040537"
+  url: "https://doi.org/10.1109/TVT.2020.3040537"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (Semantic Scholar) + architecture per Dai et al. [full text]", verified_on: "2026-12-01"}
+  dynamics_model: "n/a (data-driven on velocity, acceleration, height, wind, payload) [abstract]"
+  propulsion_battery_model: "Fully connected MLP (35 hidden layers x 44 neurons per Dai et al.) [full text of Dai]"
+  optimization_formulation: "Least-energy path planning considering external forces (wind) [abstract]"
+  uncertainty_treatment: "none (NOT VERIFIED)"
+  experimental_platform: "NOT VERIFIED (DJI platform per Dai et al. remark on DJI onboard sensor accuracy)"
+  physical_validation: "Accuracy verification of power model [abstract]; flight validation of planned paths NOT VERIFIED"
+  experiments_reported: ">90% power-modeling accuracy; up to 24.01% energy saving via path changes [abstract]"
+  claimed_contributions: "EDA-style drone power modeling and minimum-energy paths [abstract]"
+  limitations: "Black box; savings validation NOT VERIFIED"
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - couples a learned power model to least-energy planning (C1+C2 adjacency)."
+  threat_to_novelty: "C1 partially; C2 partially (if savings were flight-validated - NOT VERIFIED)."
+  notes: "Crossref issue date Dec 2020; often cited as 2021."
+
+- id: gora2022machine
+  title: "Machine Learning in Creating Energy Consumption Model for UAV"
+  authors: ["Krystian Góra", "Paweł Smyczyński", "Mateusz Kujawiński", "Grzegorz Granosik"]
+  year: 2022
+  venue: "Energies 15(18):6810"
+  doi: "10.3390/en15186810"
+  url: "https://doi.org/10.3390/en15186810"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "full text (MDPI OA PDF, partial)", verified_on: "2026-12-01"}
+  dynamics_model: "n/a (data-driven) [full text]"
+  propulsion_battery_model: "Eight ML regressors; decision tree best [abstract]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "none [full text]"
+  experimental_platform: "Drone with varying payloads; Mauch HS-200 current/voltage sensor at 10 Hz averaged to 1 Hz [full text]"
+  physical_validation: "Train/test divisions by flight logs (10-80% of shuffled logs) [full text]"
+  experiments_reported: "Energy prediction accuracy >= 97.5% (decision tree), 2 ms training [abstract]"
+  claimed_contributions: "Construction-agnostic ML energy model [abstract]"
+  limitations: "Black box; 1 Hz; platform-specific [full text]"
+  code_data_available: "NOT VERIFIED"
+  relevance: "medium - measured-current ML with log-level split."
+  threat_to_novelty: "C1 marginally"
+  notes: ""
+
+- id: ma2027physics
+  title: "A physics-informed causal learning framework for power consumption of logistics drones"
+  authors: ["Chuanqi Ma", "Lingshu Zhong", "Zhaojie Lu", "Huasa Zhu", "Mingyang Pei", "Ming Cai"]
+  year: 2027
+  venue: "Applied Energy 427:129014 (online 2026)"
+  doi: "10.1016/j.apenergy.2026.129014"
+  url: "https://doi.org/10.1016/j.apenergy.2026.129014"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "Crossref/OpenAlex metadata only; abstract and content NOT VERIFIED (publisher blocked, no abstract in APIs)", verified_on: "2026-12-01"}
+  dynamics_model: "NOT VERIFIED"
+  propulsion_battery_model: "NOT VERIFIED (title: physics-informed causal learning of power consumption)"
+  optimization_formulation: "NOT VERIFIED"
+  uncertainty_treatment: "NOT VERIFIED"
+  experimental_platform: "NOT VERIFIED"
+  physical_validation: "NOT VERIFIED"
+  experiments_reported: "NOT VERIFIED"
+  claimed_contributions: "NOT VERIFIED"
+  limitations: "NOT VERIFIED"
+  code_data_available: "NOT VERIFIED"
+  relevance: "high (potential) - title indicates physics-informed learning of drone power, the core of C1."
+  threat_to_novelty: "C1 potentially strong - MUST read full text before claiming novelty."
+  notes: "Do not infer methodology from title."
+
+- id: baldo2026hybrid
+  title: "Hybrid offline-online machine learning framework for real-time UAV battery voltage prediction"
+  authors: ["Leonardo Baldo", "Jorge E. García Bustos", "Benjamín Brito Schiele", "Ricardo Salas-Espiñeira", "Andrea De Martin", "Marcos E. Orchard"]
+  year: 2026
+  venue: "Aerospace Science and Technology 177:112217"
+  doi: "10.1016/j.ast.2026.112217"
+  url: "https://doi.org/10.1016/j.ast.2026.112217"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "Route matching via multi-criteria segmentation of historical flights [abstract]"
+  propulsion_battery_model: "Hybrid physics-based/data-driven formulation with GRU forecasting full voltage trajectory [abstract]"
+  optimization_formulation: "none (prediction for planning) [abstract]"
+  uncertainty_treatment: "Probabilistic forecasts; CRPS-triggered in-flight model updates [abstract]"
+  experimental_platform: "Publicly available dataset, up to 200 flights (identity NOT VERIFIED; likely M100) [abstract]"
+  physical_validation: "Validation on public flight dataset [abstract]"
+  experiments_reported: "Voltage MAE 0.181 V -> 0.087 V (51% improvement) with offline-online strategy [abstract]"
+  claimed_contributions: "Dual-phase offline + discrepancy-triggered online voltage prediction [abstract]"
+  limitations: "Voltage (not power) target; dataset/split NOT VERIFIED"
+  code_data_available: "NOT VERIFIED"
+  relevance: "high - closest probabilistic physics+ML hybrid for UAV battery behaviour."
+  threat_to_novelty: "C1 partially (hybrid + probabilistic), C3 marginally (state-of-energy for planning)."
+  notes: ""
+
+- id: bauersfeld2021neurobem
+  title: "NeuroBEM: Hybrid Aerodynamic Quadrotor Model"
+  authors: ["Leonard Bauersfeld", "Elia Kaufmann", "Philipp Foehn", "Sihao Sun", "Davide Scaramuzza"]
+  year: 2021
+  venue: "Robotics: Science and Systems XVII"
+  doi: "10.15607/RSS.2021.XVII.042"
+  url: "https://arxiv.org/abs/2106.08015"
+  peer_review: conference
+  verification: {doi_resolved: true, content_source: "full text (arXiv 2106.08015)", verified_on: "2026-12-01"}
+  dynamics_model: "BEM first-principles model + NN (TCN/MLP) residual on forces/torques from state history and motor speeds [full text]"
+  propulsion_battery_model: "None electrical; motor dynamics modeled; no battery voltage/current mentioned in paper [full text]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "none [full text]"
+  experimental_platform: "Custom 6-inch quadrotor (Armattan Chameleon, Jetson TX2), large mocap volume [full text]"
+  physical_validation: "Held-out test set; simulated trajectory reproduction [full text]"
+  experiments_reported: "96 flights, 1.8 M points, 1 h 15 min, up to 65 km/h; force RMSE ~0.35 N; >50% positional RMSE reduction vs SOTA [full text]"
+  claimed_contributions: "Hybrid aerodynamic model; dataset release [full text]"
+  limitations: "Force/torque target, not electrical power; no uncertainty [full text]"
+  code_data_available: "Code and dataset at http://rpg.ifi.uzh.ch/NeuroBEM.html; license NOT VERIFIED [full text]"
+  relevance: "high - template for physics + learned residual; dataset relevant to C4 (indoor agile) though apparently without electrical channels."
+  threat_to_novelty: "C1 methodologically (residual hybrid exists for forces), C4 partially (agile indoor open dataset)."
+  notes: "Check raw dataset files for battery voltage before finalizing C4 claims."
+
+- id: honcharenko2026analytical
+  title: "An Analytical Model of Quadrotor Electrical Energy Consumption"
+  authors: ["Vadym Honcharenko", "Valentyn Yesilevskyi"]
+  year: 2026
+  venue: "Engineering, Technology & Applied Science Research 16(2):33302-33309"
+  doi: "10.48084/etasr.15062"
+  url: "https://doi.org/10.48084/etasr.15062"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "Decoupled from aerodynamics; inputs rotor speed and torque [abstract]"
+  propulsion_battery_model: "2nd-order Thevenin battery + ESC + 1st-order motor with nonlinear voltage drop and load-dependent efficiency; parameters from datasheets [abstract]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "none [abstract]"
+  experimental_platform: "none (simulation; public bench motor-current curves) [abstract]"
+  physical_validation: "Matches public bench motor-current curves; no flight validation [abstract]"
+  experiments_reported: "Up to 21% difference vs constant-voltage baseline [abstract]"
+  claimed_contributions: "Datasheet-only electrical energy model [abstract]"
+  limitations: "No flight validation [abstract]"
+  code_data_available: "NOT VERIFIED"
+  relevance: "low - illustrates electrical chain modeling; weak validation."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: chen2006accurate
+  title: "Accurate electrical battery model capable of predicting runtime and I-V performance"
+  authors: ["Min Chen", "G.A. Rincón-Mora"]
+  year: 2006
+  venue: "IEEE Transactions on Energy Conversion 21(2):504-511"
+  doi: "10.1109/TEC.2006.874229"
+  url: "https://doi.org/10.1109/TEC.2006.874229"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "abstract (OpenAlex)", verified_on: "2026-12-01"}
+  dynamics_model: "n/a"
+  propulsion_battery_model: "Equivalent-circuit battery: nonlinear OCV, current/temperature/cycle/storage-dependent capacity, RC transient [abstract]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "none"
+  experimental_platform: "NiMH and Li-ion polymer cells [abstract]"
+  physical_validation: "Experimental discharge data [abstract]"
+  experiments_reported: "<0.4% runtime error, 30 mV max voltage error [abstract]"
+  claimed_contributions: "Intuitive comprehensive electrical battery model [abstract]"
+  limitations: "Low-power portable-electronics focus; high C-rate UAV discharge not addressed [abstract]"
+  code_data_available: "n/a"
+  relevance: "medium - standard ECM reference for battery terminal model in C1/C3."
+  threat_to_novelty: "none"
+  notes: ""
+
+- id: tremblay2009experimental
+  title: "Experimental Validation of a Battery Dynamic Model for EV Applications"
+  authors: ["Olivier Tremblay", "Louis-A. Dessaint"]
+  year: 2009
+  venue: "World Electric Vehicle Journal 3(2):289-298"
+  doi: "10.3390/wevj3020289"
+  url: "https://doi.org/10.3390/wevj3020289"
+  peer_review: journal
+  verification: {doi_resolved: true, content_source: "Crossref metadata only; content NOT VERIFIED", verified_on: "2026-12-01"}
+  dynamics_model: "n/a"
+  propulsion_battery_model: "NOT VERIFIED (generic Shepherd-type dynamic battery model; commonly associated with MATLAB/Simscape battery block - link NOT VERIFIED)"
+  optimization_formulation: "none"
+  uncertainty_treatment: "NOT VERIFIED"
+  experimental_platform: "NOT VERIFIED"
+  physical_validation: "NOT VERIFIED"
+  experiments_reported: "NOT VERIFIED"
+  claimed_contributions: "NOT VERIFIED"
+  limitations: "NOT VERIFIED"
+  code_data_available: "n/a"
+  relevance: "medium - likely the battery model behind the MATLAB tooling the project will use; confirm in MathWorks docs."
+  threat_to_novelty: "none"
+  notes: "Precursor: Tremblay, Dessaint, Dekkiche 2007 VPPC, DOI 10.1109/VPPC.2007.4544139 (Crossref search hit)."
+
+- id: palamas2023kios
+  title: "Drone onboard multi-modal sensor dataset"
+  authors: ["Antreas Palamas", "Panayiotis Kolios"]
+  year: 2023
+  venue: "Zenodo (KIOS Research and Innovation Centre of Excellence), version 1"
+  doi: "10.5281/zenodo.7643456"
+  url: "https://zenodo.org/records/7643456"
+  peer_review: report
+  verification: {doi_resolved: true, content_source: "publisher page (Zenodo record) + DataCite metadata", verified_on: "2026-12-01"}
+  dynamics_model: "n/a (dataset)"
+  propulsion_battery_model: "Battery voltage and current channels [publisher page]"
+  optimization_formulation: "none"
+  uncertainty_treatment: "none"
+  experimental_platform: "DJI Matrice 300 with Jetson payload and Trisonica weather station [publisher page]"
+  physical_validation: "n/a"
+  experiments_reported: "Triangular, square, polygonal, random patterns at fixed altitude; state labels IDLE_HOVER/ASCEND/TURN/HMSL/DESCEND; number of flights and sampling rate not stated; single CSV ~15.6 MB [publisher page]"
+  claimed_contributions: "Multi-modal onboard sensor dataset for trajectory prediction/classification [publisher page]"
+  limitations: "Sparse documentation; no associated paper listed; outdoor steady patterns [publisher page]"
+  code_data_available: "CC BY 4.0 [DataCite]"
+  relevance: "medium - second open measured-current multirotor dataset."
+  threat_to_novelty: "C4 partially"
+  notes: "Used for multi-task drone state identification (arXiv 2309.06741, not examined)."

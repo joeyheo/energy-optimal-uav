@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<testsuites>
+  <testsuite errors="0" failures="0" name="TestBattery" skipped="0" tests="8" time="0.4752">
+    <testcase classname="TestBattery" name="zeroPowerKeepsStateAndOpenCircuitVoltage" time="0.25882"/>
+    <testcase classname="TestBattery" name="deliversRequestedTerminalPower" time="0.068226"/>
+    <testcase classname="TestBattery" name="coulombCountingConsistentWithSoc" time="0.036457"/>
+    <testcase classname="TestBattery" name="internalEnergyExceedsTerminalEnergy" time="0.022039"/>
+    <testcase classname="TestBattery" name="voltageSagIncreasesCurrentAsSocFalls" time="0.0029392"/>
+    <testcase classname="TestBattery" name="flagsPowerAboveMaximumTransfer" time="0.013015"/>
+    <testcase classname="TestBattery" name="currentSolutionHasCorrectZeroResistanceLimit" time="0.016233"/>
+    <testcase classname="TestBattery" name="ocvIsMonotoneAndScalesWithSeriesCells" time="0.057472"/>
+  </testsuite>
+  <testsuite errors="0" failures="0" name="TestInducedVelocity" skipped="0" tests="7" time="0.18005">
+    <testcase classname="TestInducedVelocity" name="hoverEqualsMomentumTheory" time="0.0539"/>
+    <testcase classname="TestInducedVelocity" name="axialClimbClosedForm" time="0.0092847"/>
+    <testcase classname="TestInducedVelocity" name="highSpeedLimitIsGlauertApproximation" time="0.0080116"/>
+    <testcase classname="TestInducedVelocity" name="residualSmallOverWideEnvelope" time="0.016317"/>
+    <testcase classname="TestInducedVelocity" name="decreasesWithEdgewiseSpeed" time="0.0044693"/>
+    <testcase classname="TestInducedVelocity" name="flagsVortexRingStateRegion" time="0.007613"/>
+    <testcase classname="TestInducedVelocity" name="rejectsNonPositiveThrust" time="0.080453"/>
+  </testsuite>
+  <testsuite errors="0" failures="0" name="TestMeasurementAnalysis" skipped="0" tests="7" time="0.4017">
+    <testcase classname="TestMeasurementAnalysis" name="constantPowerEnergy" time="0.055168"/>
+    <testcase classname="TestMeasurementAnalysis" name="calibrationIsApplied" time="0.0098715"/>
+    <testcase classname="TestMeasurementAnalysis" name="rejectsNonIncreasingTimestamps" time="0.0077584"/>
+    <testcase classname="TestMeasurementAnalysis" name="gainErrorCancelsInPairedSaving" time="0.063262"/>
+    <testcase classname="TestMeasurementAnalysis" name="offsetErrorDoesNotCancelWhenDurationsDiffer" time="0.017036"/>
+    <testcase classname="TestMeasurementAnalysis" name="sampleSizeMatchesReferenceValue" time="0.13318"/>
+    <testcase classname="TestMeasurementAnalysis" name="sampleSizeDecreasesWithEffect" time="0.11543"/>
+  </testsuite>
+  <testsuite errors="0" failures="0" name="TestModelA" skipped="0" tests="4" time="0.17847">
+    <testcase classname="TestModelA" name="hoverEqualsCalibratedHoverPower" time="0.094018"/>
+    <testcase classname="TestModelA" name="steadyClimbFormula" time="0.007504"/>
+    <testcase classname="TestModelA" name="derivedParametersReproduceModelBHover" time="0.017168"/>
+    <testcase classname="TestModelA" name="climbSlopeAtHoverDiffersByInducedInflowFactor" time="0.059776"/>
+  </testsuite>
+  <testsuite errors="0" failures="0" name="TestModelB" skipped="0" tests="11" time="1.0141">
+    <testcase classname="TestModelB" name="axialPowerIdentityNoDoubleCounting" time="0.51062"/>
+    <testcase classname="TestModelB" name="shaftPowerDecomposition" time="0.079641"/>
+    <testcase classname="TestModelB" name="busPowerBalance" time="0.17044"/>
+    <testcase classname="TestModelB" name="lossesAreNonNegative" time="0.029917"/>
+    <testcase classname="TestModelB" name="energyIsTimeIntegralOfPower" time="0.036945"/>
+    <testcase classname="TestModelB" name="hoverMatchesIndependentHandCalculation" time="0.031441"/>
+    <testcase classname="TestModelB" name="idealInducedPowerScalesWithDensity" time="0.0094756"/>
+    <testcase classname="TestModelB" name="idealInducedPowerScalesWithMass" time="0.009636"/>
+    <testcase classname="TestModelB" name="climbCostsMoreAndSlowDescentLessThanHover" time="0.015531"/>
+    <testcase classname="TestModelB" name="steadyLevelPowerCurveHasInteriorMinimum" time="0.054274"/>
+    <testcase classname="TestModelB" name="windIsGalileanForSteadyFlight" time="0.066226"/>
+  </testsuite>
+  <testsuite errors="0" failures="0" name="TestParamsAndTrajectories" skipped="0" tests="4" time="0.25797">
+    <testcase classname="TestParamsAndTrajectories" name="exampleParametersAreValid" time="0.099537"/>
+    <testcase classname="TestParamsAndTrajectories" name="rejectsUnphysicalParameters" time="0.061843"/>
+    <testcase classname="TestParamsAndTrajectories" name="quinticIsRestToRest" time="0.02462"/>
+    <testcase classname="TestParamsAndTrajectories" name="quinticDerivativesAreConsistent" time="0.07197"/>
+  </testsuite>
+  <testsuite errors="0" failures="0" name="TestPlannerSolve" skipped="0" tests="5" time="44.6692">
+    <testcase classname="TestPlannerSolve" name="minJerkSolveReproducesClosedForm" time="2.67"/>
+    <testcase classname="TestPlannerSolve" name="energyOptimalIsFeasibleAndNoWorseThanMinJerk" time="2.8366"/>
+    <testcase classname="TestPlannerSolve" name="freeTimeEnergySolveStaysInBounds" time="7.8046"/>
+    <testcase classname="TestPlannerSolve" name="altitudeFloorHoldsOnDenseSamples" time="1.8967"/>
+    <testcase classname="TestPlannerSolve" name="freeTimeOptimumNotWorseThanFixedTimeSolves" time="29.4613"/>
+  </testsuite>
+  <testsuite errors="0" failures="0" name="TestPlannerTranscription" skipped="1" tests="14" time="1.7884">
+    <testcase classname="TestPlannerTranscription" name="nodeQuantitiesMatchesEnergyModels" time="0.21024"/>
+    <testcase classname="TestPlannerTranscription" name="complexStepMatchesFiniteDifference" time="0.08127"/>
+    <testcase classname="TestPlannerTranscription" name="objectiveGradientsMatchFiniteDifference" time="0.21388"/>
+    <testcase classname="TestPlannerTranscription" name="constraintJacobiansMatchFiniteDifference" time="0.25665"/>
+    <testcase classname="TestPlannerTranscription" name="cubicTrajectoryHasZeroDefects" time="0.11265"/>
+    <testcase classname="TestPlannerTranscription" name="defaultGuessSatisfiesDynamicsAndBoundaryConditions" time="0.032043"/>
+    <testcase classname="TestPlannerTranscription" name="minJerkDiscreteIsOptimalAndConverges" time="0.070196"/>
+    <testcase classname="TestPlannerTranscription" name="simpsonQuadratureMatchesDenseModelB" time="0.049034"/>
+    <testcase classname="TestPlannerTranscription" name="validityConstraintIsInnerApproximation" time="0.063233"/>
+    <testcase classname="TestPlannerTranscription" name="solverInterfaceContract" time="0.031479"/>
+    <testcase classname="TestPlannerTranscription" name="planTrajectoryReportsMissingSolver" time="0.49475">
+      <skipped>An assumption was not met in TestPlannerTranscription/planTrajectoryReportsMissingSolver and it filtered the remainder of the test.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Optimization Toolbox installed: error path not applicable
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assumeTrue failed.
+    --&gt; The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In tests/TestPlannerTranscription.m (TestPlannerTranscription.planTrajectoryReportsMissingSolver) at 218</skipped>
+    </testcase>
+    <testcase classname="TestPlannerTranscription" name="limitOverridesMergeValidityFields" time="0.043793"/>
+    <testcase classname="TestPlannerTranscription" name="objectiveIndependentOfInitialGuess" time="0.056013"/>
+    <testcase classname="TestPlannerTranscription" name="jerkRegulariserIsTimeScaleInvariant" time="0.073151"/>
+  </testsuite>
+  <testsuite errors="0" failures="0" name="TestRepositoryHygiene" skipped="0" tests="4" time="0.26026">
+    <testcase classname="TestRepositoryHygiene" name="pathsInsideRootBecomeRelative" time="0.12998"/>
+    <testcase classname="TestRepositoryHygiene" name="pathsOutsideRootAreUnchanged" time="0.029103"/>
+    <testcase classname="TestRepositoryHygiene" name="stripRootFromTextFileKeepsOtherText" time="0.03243"/>
+    <testcase classname="TestRepositoryHygiene" name="findAbsolutePathsFlagsOnlyOffendingFiles" time="0.068742"/>
+  </testsuite>
+  <testsuite errors="0" failures="0" name="TestRequiredThrust" skipped="0" tests="6" time="0.20292">
+    <testcase classname="TestRequiredThrust" name="hoverThrustEqualsWeight" time="0.10966"/>
+    <testcase classname="TestRequiredThrust" name="steadyLevelFlightBalancesDrag" time="0.013467"/>
+    <testcase classname="TestRequiredThrust" name="onlyAirRelativeVelocityMatters" time="0.004741"/>
+    <testcase classname="TestRequiredThrust" name="verticalAccelerationAddsInertialThrust" time="0.0039947"/>
+    <testcase classname="TestRequiredThrust" name="vectorizedRowsAreIndependent" time="0.0067991"/>
+    <testcase classname="TestRequiredThrust" name="rejectsBadDimensions" time="0.064258"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,43 @@
+{
+  "status": "SIMULATION_ILLUSTRATIVE_PARAMETERS",
+  "parameters": "illustrative_1kg_quad",
+  "hover_power_W": {
+    "modelA": 81.714034851229371,
+    "modelB": 81.714034851229371
+  },
+  "min_power_speed_mps": {
+    "modelA": 0,
+    "modelB": 8.75
+  },
+  "max_range_speed_mps": {
+    "modelA": 15,
+    "modelB": 13.5
+  },
+  "min_energy_per_m_Jpm": {
+    "modelA": 8.0345393720292986,
+    "modelB": 5.4924326643454187
+  },
+  "hop": {
+    "distance_m": 20,
+    "optimal_duration_s": {
+      "modelA": 6.75,
+      "modelB": 6.75
+    },
+    "min_energy_J": {
+      "modelA": 569.50337022531573,
+      "modelB": 518.94344279801271
+    },
+    "modelB_energy_at_modelA_choice_J": 518.94344279801271,
+    "regret_of_modelA_choice_under_modelB_J": 0,
+    "minima_restricted_to_modelB_valid_regime": true,
+    "longest_invalid_duration_s": 6.5,
+    "unrestricted_optimal_duration_s": {
+      "modelA": 3.5,
+      "modelB": 3.5
+    },
+    "unrestricted_min_energy_J": {
+      "modelA": 393.91177310871626,
+      "modelB": 333.02690522884944
+    }
+  }
+}

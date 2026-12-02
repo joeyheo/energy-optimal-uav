@@ -1,0 +1,78 @@
+{
+  "env": {
+    "rho": 1.225,
+    "g": 9.80665
+  },
+  "vehicle": {
+    "name": "illustrative_1kg_quad",
+    "mass": 1,
+    "nRotors": 4
+  },
+  "aero": {
+    "CdA": 0.015
+  },
+  "rotor": {
+    "radius": 0.127,
+    "nBlades": 2,
+    "solidity": 0.1,
+    "Cd0": 0.03,
+    "Kmu": 4.65,
+    "kappa": 1.15,
+    "CT": 0.014,
+    "OmegaMax": 1100
+  },
+  "motor": {
+    "Kv": 700,
+    "Kt": 0.013641852265019601,
+    "Rm": 0.1,
+    "I0": 0.3,
+    "Imax": 25
+  },
+  "esc": {
+    "eta": 0.95
+  },
+  "avionics": {
+    "P": 3
+  },
+  "battery": {
+    "nSeries": 4,
+    "capacityAh": 3,
+    "R0": 0.03,
+    "R1": 0.01,
+    "C1": 2000,
+    "socReserve": 0.2,
+    "ocvSoc": [
+      0,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1
+    ],
+    "ocvCell": [
+      3.3,
+      3.55,
+      3.65,
+      3.72,
+      3.76,
+      3.79,
+      3.82,
+      3.87,
+      3.93,
+      4,
+      4.08,
+      4.2
+    ]
+  },
+  "provenance": {
+    "status": "ILLUSTRATIVE",
+    "source": "Hand-chosen, mutually consistent values for code verification only. No value is measured or taken from a datasheet.",
+    "date": "2026-12-01"
+  }
+}

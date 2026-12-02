@@ -1,0 +1,30 @@
+# MATLAB / Simulink build and autosave artifacts
+*.asv
+*.autosave
+*.mex*
+*.slxc
+*.r20*
+slprj/
+codegen/
+*_ert_rtw/
+*_grt_rtw/
+*.mlappinstall
+*.mltbx
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Local agent settings (may contain machine-specific permissions)
+.claude/settings.local.json
+
+# Large raw flight logs go through Git LFS or an archived release, not plain git
+data/raw/**/*.ulg
+data/raw/**/*.bin
+data/raw/**/*.mp4

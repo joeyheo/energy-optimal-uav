@@ -1,0 +1,21 @@
+# Normalize line endings for text files
+* text=auto
+
+# MATLAB / Simulink binary formats: never merge or diff as text
+*.mat    binary
+*.fig    binary
+*.slx    binary
+*.slxp   binary
+*.sldd   binary
+*.mlx    binary
+*.mlapp  binary
+*.mltbx  binary
+*.p      binary
+*.mex*   binary
+
+# Generated figures and data captures
+*.png    binary
+*.jpg    binary
+*.pdf    binary
+*.ulg    binary
+*.bin    binary

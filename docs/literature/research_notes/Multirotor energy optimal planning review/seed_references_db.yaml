@@ -1,0 +1,651 @@
+# Seed-reference database for the project
+# "When Does Energy-Optimal Trajectory Planning Actually Save Energy?
+#  An Experimentally Calibrated Multirotor Optimization Framework"
+#
+# Evidence tags used inside field values:
+#   [full text]       = read in the publisher or PMC full text
+#   [abstract]        = taken from the abstract only
+#   [publisher page]  = taken from publisher or index metadata (Crossref, OpenAlex, portal page)
+#   [related version: ...] = taken from a different but closely related version (e.g. the
+#                        conference version), NOT from the cited article itself
+#   NOT VERIFIED      = could not be checked
+# "[full text; table via automated extraction]" means a value sits in a rendered table that an
+# automated page reader extracted and that was not re-read by hand.
+#
+# Novelty targets: C1 = physics-informed electrical-energy model calibrated on real telemetry with
+# MEASURED current and validated on held-out flights; C2 = systematic study of how model fidelity
+# affects optimized-trajectory quality and whether predicted savings survive closed-loop physical
+# flight; C3 = uncertainty-aware (chance-constrained / CVaR battery-reserve) optimizer covering
+# energy-model and wind-prediction error; C4 = open experimental benchmark/dataset.
+#
+# Entries 1-5 are the seed papers. Entries 6 onward are same-group follow-ups and prior work
+# (their role is given in `notes`).
+
+- id: michel2025waypoint
+  title: Optimization of three-dimensional waypoint ordering for energy-optimal multirotor operation
+  authors: [Nicolas Michel, Ayush Patnaik, Peng Wei, Zhaodan Kong, Xinfan Lin]
+  year: 2025
+  venue: Aerospace Science and Technology, vol. 164, article 110348 (Elsevier)
+  doi: 10.1016/j.ast.2025.110348
+  url: https://doi.org/10.1016/j.ast.2025.110348
+  peer_review: journal
+  verification:
+    doi_resolved: true
+    metadata_matches_claim: >-
+      true. The title, venue and year (September 2025 issue) match the claim exactly
+      [publisher page: Crossref]. All authors are at UC Davis [publisher page: OpenAlex].
+    content_source: >-
+      Metadata only for the AST article. The ScienceDirect accepted manuscript returned HTTP 403
+      to both the fetch tool and the in-app browser. The SSRN preprint (10.2139/ssrn.4909816) also
+      returned 403. Crossref, OpenAlex and Semantic Scholar have no abstract for it. Every
+      methodology field below comes from the closely related IROS 2024 conference paper by the
+      same group (arXiv:2410.17585), read in full by an automated page reader. That version
+      lacks co-author Peng Wei, and its overlap with the AST article is NOT VERIFIED.
+    verified_on: 2026-12-01
+  dynamics_model: >-
+    AST article: NOT VERIFIED. [related version: arXiv 2410.17585 full text] Planar rigid body
+    (horizontal X, vertical Z, pitch Theta) with rotor thrusts T_j, horizontal quadratic body drag
+    C_BD*Xdot*|Xdot| (vertical body drag neglected), and rotor-centre velocities used for the
+    rotor aerodynamics.
+  propulsion_battery_model: >-
+    AST article: NOT VERIFIED. [related version: arXiv 2410.17585 full text] A system-level
+    first-principles model: blade element and momentum theory for the propellers (thrust and
+    torque integrals averaged over a revolution, P = Q*omega), electro-mechanical motor/ESC
+    dynamics (citing Lawrence and Mohseni), a lumped-parameter electro-thermal battery model
+    (citing Lin et al.), and rigid-body dynamics. The preprint states the model was
+    "parameterized, and validated" in their eTransportation 2022 paper. No closed-form power
+    equation is given in the preprint.
+  optimization_formulation: >-
+    AST article: NOT VERIFIED. [related version: arXiv 2410.17585 full text] Waypoint ordering
+    minimizes total mission energy, with return to the origin. Segment energies are interpolated
+    from a precomputed table of energy-optimal hover-to-hover trajectories (polynomial
+    approximations of the group's earlier trajectory optimizations). The order is found by
+    exhaustive search and by MILP, which the authors report give identical solutions.
+    Acceleration, velocity and pitch limits apply to segment trajectories. The vehicle hovers at
+    each waypoint.
+  uncertainty_treatment: >-
+    AST article: NOT VERIFIED. [related version: arXiv 2410.17585 full text] None in the
+    optimization; wind is not modelled. Flight runs were repeated and averaged to reduce wind
+    effects.
+  experimental_platform: >-
+    AST article: NOT VERIFIED. [related version: arXiv 2410.17585 full text] An octorotor built on
+    the DJI S1000+ airframe and propulsion, with a Pixhawk 2.1, Piksi Multi GNSS, 3DR uBlox GPS,
+    a battery current transducer and a voltage sensor. Flown at an outdoor model-aircraft field
+    in Davis, CA.
+  physical_validation: >-
+    AST article: NOT VERIFIED. [related version: arXiv 2410.17585 full text] Real outdoor flights
+    with MEASURED battery current and voltage. Mission energy is the battery energy drawn until
+    the vehicle is within 4 m of the endpoint. One 3-waypoint mission was flown in both orders:
+    16.83 kJ (energy-optimal order) vs 17.52 kJ (minimum-distance order), a 3.92% measured saving
+    against 5.09% predicted in simulation. Measured energy was about 13% below simulation on
+    average.
+  experiments_reported: >-
+    AST article: NOT VERIFIED. [related version: arXiv 2410.17585 full text] Simulation: 500 to
+    5,000 randomized missions per configuration with 6 to 10 waypoints. The energy-optimal order
+    differs from the minimum-distance order in up to 95% of cases (95.8% at 10 waypoints). Maximum
+    energy difference 14.9%, mean 1.6-3.3%. Hardware: one 3-waypoint mission, plus a
+    diagonal-vs-vertical descent test (2.92 kJ vs 3.34 kJ, 12.4% lower).
+  claimed_contributions: >-
+    AST article: NOT VERIFIED. [related version: arXiv 2410.17585 full text] The minimum-distance
+    (TSP) tour is generally not the minimum-energy tour in 3D. The main levers are minimizing
+    vertical operations and coupling vertical with horizontal motion.
+  limitations: >-
+    AST article: NOT VERIFIED. [related version: arXiv 2410.17585 full text; no dedicated
+    limitations section, so these are read from the text] Wind is not modelled in the optimizer.
+    Only one mission was flight-tested. Simulation over-predicts energy by about 13% relative to
+    flight. Small-angle and tip-loss approximations are used.
+  code_data_available: >-
+    NOT VERIFIED for the AST article. The preprint gives no code or data statement [related
+    version: arXiv 2410.17585 full text].
+  relevance: >-
+    high. This is the closest seed to the project: a physics-based electrical-energy model
+    (BEMT + motor/ESC + battery) used for 3D energy-optimal planning, and a group that flies its
+    plans with measured current.
+  threat_to_novelty: >-
+    C1: moderate-to-high. The group already has a BEMT + motor/ESC + battery-ECM model
+    validated on flights with a battery current transducer (eTransportation 2022, cited by the
+    preprint). C1 must be narrowed: for example a held-out-flight validation protocol, a small
+    commodity quadrotor calibrated from routine autopilot logs, or quantified model error.
+    C2: moderate. The group already compares predicted vs measured savings on hardware
+    (preprint: 5.09% predicted vs 3.92% measured on one mission; JDSMC 2023 abstract: 10.7%
+    simulated vs 10.2% experimental). A systematic fidelity ladder with repeated flights and
+    statistics is still not shown. C3: none found (no uncertainty treatment in the related
+    version). C4: none found (no release stated).
+  notes: >-
+    Role: seed. OpenAlex records publication_date 2024-01-01, which conflicts with the Crossref
+    issue date of September 2025; this is probably an artefact of the SSRN preprint. Semantic
+    Scholar shows 1 citing paper (unrelated, Chinese Journal of Aeronautics 2026). Read the AST
+    full text, through institutional access or the accepted manuscript, before citing anything
+    beyond its title.
+
+- id: lian2026reinforcement
+  title: A reinforcement learning framework for energy-optimal UAV path planning in wind fields
+  authors: [Fangjia Lian, Bangjie Li, Desong Du, Hongwei Zhu, Qisong Yang]
+  year: 2026
+  venue: Pattern Recognition, vol. 173, article 112912 (Elsevier)
+  doi: 10.1016/j.patcog.2025.112912
+  url: https://doi.org/10.1016/j.patcog.2025.112912
+  peer_review: journal
+  verification:
+    doi_resolved: true
+    metadata_matches_claim: >-
+      true. The title and venue match exactly [publisher page: Crossref]. The issue is May 2026;
+      OpenAlex gives an online date of 2025-12-13. Affiliations: Rocket Force University of
+      Engineering, Xi'an (Lian, Li, Zhu, Yang) and Harbin Institute of Technology (Du,
+      corresponding author) [publisher page: OpenAlex].
+    content_source: >-
+      Closed access. Crossref, OpenAlex and Semantic Scholar have no abstract, and ScienceDirect
+      returned HTTP 403. An abstract-level summary was read on the HIT research portal
+      (hit.globalimpact.cn); the fetch tool paraphrased it rather than quoting it in full.
+    verified_on: 2026-12-01
+  dynamics_model: NOT VERIFIED
+  propulsion_battery_model: >-
+    [abstract] A "physics-based energy consumption model" that characterizes propulsion power
+    under wind. The equations are NOT VERIFIED. The same group's WA-LPA* paper (Drones 2025) uses
+    momentum-theory induced power plus profile, parasite and climb power; whether this paper uses
+    the same model is NOT VERIFIED.
+  optimization_formulation: >-
+    [abstract] Deep RL, "Probabilistic Convolutional Q-Network (PQN)". A probabilistic roadmap
+    (PRM) builds a sparse collision-free graph, a CNN encoder extracts wind-field features, and a
+    deep Q-network selects actions. The reward, state and action definitions are NOT VERIFIED.
+  uncertainty_treatment: >-
+    [abstract] The motivation mentions "uncertain wind". How uncertainty is modelled is
+    NOT VERIFIED.
+  experimental_platform: NOT VERIFIED
+  physical_validation: >-
+    NOT VERIFIED. The abstract-level summary mentions only "experiments" across scenarios and no
+    hardware flights. No measured current was reported in what was read.
+  experiments_reported: >-
+    [abstract] Against conventional deep Q-network methods: 28.1% lower energy, 16.0% shorter
+    paths, 74.2% faster planning. The scenarios and number of runs are NOT VERIFIED.
+  claimed_contributions: >-
+    [abstract] PQN, which combines a physics-based energy model, PRM search-space reduction and
+    CNN wind-field perception in a DQN.
+  limitations: NOT VERIFIED
+  code_data_available: >-
+    NOT VERIFIED. No code link appears on the portal page [publisher page].
+  relevance: >-
+    medium. A recent, well-cited learning-based energy-aware planner under wind, useful as a
+    related-work and baseline category. Hardware validation is not evident.
+  threat_to_novelty: >-
+    none established for C1-C4 from the abstract-level information. It weakens only a generic
+    "wind-aware energy-optimal planning" claim. C3 would be threatened only if the full text has
+    risk constraints on the battery reserve, which is NOT VERIFIED.
+  notes: >-
+    Role: seed. Semantic Scholar lists 15 citing papers (2026). None are by the same group, and
+    none is a hardware energy study.
+
+- id: torok2026online
+  title: Online Wind Mapping for Coupled Path Planning and Contouring Control of Quadrotors
+  authors: [Mitchell Torok, Man Ching Melvin Chan, Donglin Sui, Mohammad Deghat]
+  year: 2026
+  venue: Sensors, vol. 26, no. 16, article 5250 (MDPI)
+  doi: 10.3390/s26165250
+  url: https://www.mdpi.com/1424-8220/26/16/5250
+  peer_review: journal
+  verification:
+    doi_resolved: true
+    metadata_matches_claim: >-
+      true. The title and venue match exactly. Published 19 Aug 2026, CC BY 4.0, all authors at
+      UNSW Sydney [publisher page: Crossref; full text]. Semantic Scholar mislabels the venue as
+      "Italian National Conference on Sensors".
+    content_source: >-
+      [full text] The MDPI HTML was read in full in the in-app browser. Table 4 was read from
+      PMC (PMC13517523). Tables 1 and 2 (platform and parameter values) come from an automated
+      read of the PMC page.
+    verified_on: 2026-12-01
+  dynamics_model: >-
+    [full text] A 13-state nonlinear quadrotor model (position, quaternion, world-frame velocity,
+    body rates). Inputs are collective throttle and body-rate commands (Betaflight rate mode).
+    Translational dynamics vdot = a_T + g - D(v - w), with linear attitude-independent drag D and
+    lateral-only wind w. Body rates follow a first-order response.
+  propulsion_battery_model: >-
+    [full text] None. Thrust is represented only by a throttle gain k_T. No propulsion, power or
+    battery model is used in planning or control. Energy is only a reported trade-off metric.
+  optimization_formulation: >-
+    [full text] (1) Wind-aware A* on a horizontal grid with edge cost
+    d*(1 + k_phi*phi^2 + k_w*||w_hat||^2), where phi = arctan(k_drag*||v_air||/g) is the
+    steady-state tilt. Straight-line heuristic, then shortcut smoothing and Chaikin rounding.
+    (2) MPCC: a warm-started real-time iteration over inputs u_i and progress speeds v_theta,i,
+    with contour, lag and attitude error costs, input and input-rate costs, and a progress
+    reward. Constraints: RK4 dynamics with per-stage wind feedforward from the map, input and
+    rate bounds, and a soft tilt limit. 2 s horizon. The solver software is not named.
+    [full text; table via automated extraction] N = 20, dt = 0.1 s, 30 Hz.
+  uncertainty_treatment: >-
+    [full text] Deterministic. A nonlinear disturbance observer estimates wind, which is stored
+    in a FIFO-averaged spatial map with up- and downstream projection. "Stochastic gusts are
+    outside the scope." There are no chance or robust constraints.
+  experimental_platform: >-
+    [full text] A 3.5-inch ducted cinewhoop quadrotor (CineLog35 V2, 2004 1750 KV motors, F7 45A
+    AIO flight controller, Betaflight, ExpressLRS, 6S LiPo). Control runs off-board on a laptop
+    (ROS 2). Ten OptiTrack PrimeX 13 cameras cover a 6x6x5 m indoor arena; pedestal fans rated to
+    6 m/s supply wind. [full text; table via automated extraction] All-up mass 459 g, 1350 mAh
+    battery.
+  physical_validation: >-
+    [full text] Yes, real indoor flights in a fixed-altitude plane. Battery voltage and current
+    came back as telemetry from the flight controller; the sensing hardware is not described.
+    Energy is reported in mAh per A-B round trip. Discharge rate was "nearly constant" at
+    1.8 +/- 0.1 mAh/s. Wind estimates were checked against a tripod anemometer (mean bias
+    +0.003 m/s, RMSE 0.72 m/s).
+  experiments_reported: >-
+    [full text] Estimator validation: 3 trials of 6 round trips each. A 2x2 ablation (planner
+    on/off x map feedforward on/off) in three fan configurations: Configuration 1 has 5 trials
+    per condition (55 cruise legs), Configurations 2 and 3 have 3 trials each (27 legs).
+    Configuration 1, Baseline vs Planner+Map: tilt RMS 8.7 to 5.4 deg (-38%), tilt p95 13.7 to
+    9.8 deg (-28%). Energy per round trip rose: 31.0 to 44.9 mAh (Configuration 1), 47.2 to
+    49.2 mAh (Configuration 2), 23.0 to 30.1 mAh (Configuration 3). Path length rose 25-62%.
+  claimed_contributions: >-
+    [full text] (1) An NDOB wind estimator accumulated into a spatial wind map. (2) The same map
+    drives both MPCC per-stage feedforward and A* edge weights. (3) A real-hardware 2x2 ablation
+    in three wind configurations reporting attitude-domain metrics, with path length and energy
+    as trade-offs.
+  limitations: >-
+    [full text] The linear, attitude-independent drag model limits feedforward fidelity. Flights
+    are planar at fixed altitude. Cruise speed is low (indoor arena). Fans were steady, so
+    mid-flight changes were not tested. The map is only as current as its coverage.
+    Configurations 2 and 3 are small replications. Warm-up legs are included in the pooled
+    metrics.
+  code_data_available: >-
+    [full text] Data are "available on request from the corresponding author". No code
+    statement is given.
+  relevance: >-
+    medium. Not an energy optimizer, but a hardware study with measured current and a useful
+    counterexample: wind-avoiding routes cut attitude effort while increasing measured battery
+    charge per round trip in all three configurations.
+  threat_to_novelty: >-
+    C1: none (no energy model). C2: low. It is hardware evidence that a wind-aware planner's
+    measured energy can rise, but the planner was not energy-optimal and there is no
+    predicted-vs-measured energy comparison. Cite it as motivation for C2 rather than as a
+    competitor. C3: none (deterministic). C4: none (data only on request).
+  notes: >-
+    Role: seed. Semantic Scholar lists 1 citing paper (Naveed, Lee, Girard, Panagou, arXiv
+    2611.18505, "Disturbance-Aware Informative Planning in Spatiotemporal Environments"; not by
+    this group). The paper cites Greiff et al. (ACC 2023), "Quadrotor Motion Planning in
+    Stochastic Wind Fields", which is a relevant lead for C3 and was not checked here.
+
+- id: borbollaburillo2026dynamic
+  title: Dynamic battery-aware auxiliary reference system for improving real-time model predictive control implementation in quadrotors
+  authors: [Patricio Borbolla-Burillo, David Sotelo, Antonio Favela-Contreras, Francisco Beltran-Carbajal, Hugo Yañez-Badillo, Carlos Sotelo]
+  year: 2026
+  venue: Systems Science & Control Engineering, vol. 14, no. 1, article 2671488 (Taylor & Francis)
+  doi: 10.1080/21642583.2026.2671488
+  url: https://doi.org/10.1080/21642583.2026.2671488
+  peer_review: journal
+  verification:
+    doi_resolved: true
+    metadata_matches_claim: >-
+      true. The title and venue match exactly. Received 24 Dec 2025, accepted 05 May 2026,
+      published online 13 May 2026, CC BY 4.0. Affiliations: Tecnologico de Monterrey, UAM
+      Azcapotzalco, and TecNM Tianguistenco [publisher page: Crossref; full text].
+    content_source: >-
+      [full text] The tandfonline.com HTML was read in the in-app browser; the fetch tool got
+      HTTP 403. Table bodies (MPC parameters, statistics) did not render as text and were not
+      read. The Zenodo record was read through the Zenodo API.
+    verified_on: 2026-12-01
+  dynamics_model: >-
+    [full text] A simplified, linearized small-angle quadrotor model (xddot = g*theta,
+    yddot = -g*phi, zddot = u1/m - g, double-integrator attitude). It is decoupled into three LTI
+    models (altitude, x-y, attitude), following the authors' 2024 cascaded MPC.
+  propulsion_battery_model: >-
+    [full text] There is no battery equivalent-circuit or power model. An empirical quadratic
+    links the z-axis threshold delta to the maximum voltage sag:
+    V_sag = a*delta^2 + b*delta + c, with a = -0.0006673, b = 0.05227, c = -0.04212. The fit
+    uses 1 m z-step characterization flights (MATLAB fit tool) and reports R^2 = 0.96,
+    RMSE 0.043 V, MAE 0.031 V. Online, delta is found by solving the quadratic for the desired
+    sag (V_avg minus end-of-discharge voltage).
+  optimization_formulation: >-
+    [full text] A cascaded linear (LTI) MPC with quadratic tracking and input-deviation costs and
+    a closed-form unconstrained solution u = -H^-1[...]. "No input or state constraints are
+    imposed." The DBAR replaces the altitude reference with
+    z_aux = zeta*z_d + (1 - zeta)*(z_w + sgn(e_z)*delta), with zeta in {0,1} depending on
+    whether |e_z| <= delta. The values of horizon N, sample time Ts, Q and R are in Table 2:
+    NOT VERIFIED (the table did not render).
+  uncertainty_treatment: >-
+    [full text] None formal. It is a deterministic, heuristic voltage-sag safeguard. The
+    statistics reported (mean, SD, IQR, CV, CI95) describe the time-series signals, not model
+    uncertainty.
+  experimental_platform: >-
+    [full text] A Quanser QDrone 2 quadrotor with an OptiTrack Flex13 motion-capture system. A
+    Stihl BGA 86 leaf blower provides the disturbance.
+  physical_validation: >-
+    [full text] Yes, real-time indoor flights. Battery voltage and the four motor voltages are
+    analysed, and "instantaneous power and cumulative energy consumption" are reported for each
+    scenario. How power was obtained (for example a current sensor) is not stated in the text:
+    NOT VERIFIED whether current was measured. The power and energy series are in the Zenodo
+    files.
+  experiments_reported: >-
+    [full text] Three real-time scenarios, each MPC vs MPC-DBAR. (1) 1 m altitude step at high
+    battery (15.5 V) and low battery (14.4 V); at low battery the baseline MPC shut down
+    unexpectedly. (2) Durability: a 1 m step every 7 s until the battery fell below 14 V; flight
+    lasted 144.76 s vs 283.64 s (+138.88 s, about 96%). (3) Hover under leaf-blower disturbance;
+    the battery fell below the 14 V cutoff 12 times vs 2 times. The conclusion claims a 38% lower
+    tracking error under disturbance. The number of repeated trials per scenario is not stated
+    in the text read: NOT VERIFIED.
+  claimed_contributions: >-
+    [full text] The DBAR auxiliary z-reference, which uses position error and a desired voltage
+    sag to avoid over-discharge and premature shutdown and so extends flight time with little
+    added computation. Validated in real time on hardware.
+  limitations: >-
+    [full text] z-axis only; x-y effects are not modelled (3D is future work). No MPC
+    constraints. The quadratic sag model is specific to the platform and battery.
+  code_data_available: >-
+    [full text; publisher page: Zenodo API] Open data: Zenodo 10.5281/zenodo.19464105
+    (CC-BY-4.0), "Experimental Setup and Experimental Results". It holds one xlsx file per
+    figure (voltage sag characterization, step responses, instantaneous power and cumulative
+    energy) plus a README. No code repository was found.
+  relevance: >-
+    low-medium. Hardware battery-aware control on a small quadrotor. It addresses voltage-sag
+    safety, not energy-optimal planning, but is a useful baseline for battery-reserve safety
+    ideas.
+  threat_to_novelty: >-
+    C1: low (an empirical voltage-sag fit, not an electrical-energy model; no held-out
+    validation across flights). C2: low (no fidelity analysis or optimized trajectories). C3:
+    low. It touches the battery-reserve aspect through a deterministic heuristic but models no
+    uncertainty, so a chance-constrained or CVaR reserve stays distinct. C4: low. It is open
+    per-figure flight data with battery voltage and power, not a planning benchmark, but C4
+    should not claim "no open quadrotor battery flight data exists".
+  notes: >-
+    Role: seed. The baseline controller is Borbolla-Burillo et al. 2024 (Mathematics 12(5):739).
+    No citing papers in Semantic Scholar as of 2026-12-01.
+
+- id: cai2026eatd3
+  title: 'EA-TD3: An Energy-Aware Autonomous Trajectory Planning Method for Unmanned Electric Vertical Takeoff and Landing Aircraft'
+  authors: [Jinxu Cai, Juanzhang Xie, Lanxin Zhang, Ziyi Wang, Xueshun Li, Yongjun Zhao]
+  year: 2026
+  venue: Drones, vol. 10, no. 5, article 325 (MDPI)
+  doi: 10.3390/drones10050325
+  url: https://www.mdpi.com/2504-446X/10/5/325
+  peer_review: journal
+  verification:
+    doi_resolved: true
+    metadata_matches_claim: >-
+      partial. The claimed title "EA-TD3: An Energy-Aware Autonomous Trajectory Planning Method"
+      is truncated. The Crossref title ends "... for Unmanned Electric Vertical Takeoff and
+      Landing Aircraft", and the subject is an eVTOL with EHang EH216-S parameters (620 kg
+      MTOW), not a small multirotor. The venue matches. Published 26 Apr 2026; all authors at
+      Fudan University [publisher page: Crossref].
+    content_source: >-
+      [full text] MDPI HTML (41 pages): an automated read covered the whole page, and key
+      passages were re-checked by hand in the in-app browser (point-mass assumption, constant
+      ground speed, CMU cells, 23.3 pp claim, data statement, no hardware tests).
+    verified_on: 2026-12-01
+  dynamics_model: >-
+    [full text] A point mass for inertia and energy. Constant ground speed. Kinematic actions
+    (velocity and heading increments). A safety cylinder is used for collision checking.
+  propulsion_battery_model: >-
+    [full text] A data-driven phase-wise energy-intensity proxy, not an ECM or physical power
+    model. Phase-averaged power from the CMU eVTOL battery dataset (Bills et al., Sci. Data 2023;
+    Sony Murata 18650 VTC6 cells VAH01, VAH17, VAH27 under laboratory duty cycles) gives
+    climb/cruise/descent ratios. kappa = P/v and SoC_{t+1} = SoC_t - kappa(a_t)*dd/E_total, with
+    a wind-angle factor (1 - alpha*cos(theta_rel)). Energy values are normalized, and wind
+    magnitude is treated as a normalized constant. [full text; automated extraction, not
+    re-checked] Normalized kappa values about 2.03 (descent), 1.02 (climb), 0.025 (cruise). No
+    fit metrics or validation against vehicle flights were found.
+  optimization_formulation: >-
+    [full text] TD3 deep RL in an MDP. State: target distance, angle errors, obstacle distance,
+    SoC and wind angle. Reward: weighted goal, collision, distance and energy terms. Energy
+    boundary penalty: zero if SoC > 20%, otherwise a fixed penalty. Baselines: DDPG, SAC and
+    standard TD3. [full text; table via automated extraction] MLP 512x256x128, learning rate
+    1e-4, batch 256.
+  uncertainty_treatment: >-
+    [full text] Stochastic wind: a dual-frequency sinusoid plus height-scaled noise, randomized
+    per episode. Results are averaged over 50 Monte Carlo runs. There are no chance constraints
+    and no energy-model uncertainty. The SoC <= 20% penalty is a soft reserve.
+  experimental_platform: >-
+    [full text] Simulation only, in a scaled 20x20x20 m urban workspace using EH216-S envelope
+    parameters. Battery data come from CMU laboratory cells, not from the EH216-S.
+  physical_validation: >-
+    [full text] None. No flight or hardware tests ("flight test" and "hardware" do not occur in
+    the text), and no measured current from the planning vehicle.
+  experiments_reported: >-
+    [full text] 11.6% lower average energy than the baselines (abstract). Success rate 87.8% at a
+    120 J budget, against DDPG 0% and SAC 6.1%. [full text; table via automated extraction] TD3
+    reached 26.5% at 120 J. Mean energy: DDPG 46.61 J, SAC 42.01 J, TD3 39.29 J, EA-TD3 38.40 J.
+    There is an ablation over 4 environment levels. Internal inconsistency: the text claims
+    +23.3 pp success over TD3 at Level 4, while the ablation table (automated extraction) shows
+    98% vs 90%. Training-step counts also differ between text (200,000) and tables (automated
+    extraction).
+  claimed_contributions: >-
+    [full text] Adaptive planning under stochastic wind, a data-driven energy model from the CMU
+    dataset, and an energy-boundary-constrained TD3.
+  limitations: >-
+    [full text] Constant ground speed (acceleration energy ignored). Takeoff and landing
+    segments omitted. No building-induced microscale wind. No smoothness constraints
+    (right-angle manoeuvres appear). Normalized energy units with no absolute physical meaning.
+  code_data_available: >-
+    [full text] "The original contributions presented in this study are included in the
+    article." No code or new data.
+  relevance: >-
+    low. Simulation-only RL on an eVTOL with a crude, non-vehicle-specific energy proxy. Useful
+    only as an example of the gap C1 and C2 address.
+  threat_to_novelty: >-
+    none of substance. C1: no (laboratory cell data from another platform, no held-out flight
+    validation). C2: no (simulation only). C3: weak overlap only; the SoC-threshold reward
+    penalty is not a chance or CVaR constraint. C4: no new data. It does use the existing open
+    CMU eVTOL battery dataset, which C4 should cite as prior open data.
+  notes: >-
+    Role: seed. Semantic Scholar lists 1 citing paper (Transportation Research Part C 2027,
+    not by this group). OpenAlex shows no 2024-2026 UAV energy follow-ups by this group; its other
+    recent work is on PEMFC hybrid propulsion for regional aircraft.
+
+# ---------------------------------------------------------------------------
+# Same-group follow-ups and prior work
+# ---------------------------------------------------------------------------
+
+- id: patnaik2027mass
+  title: Mass Scaling Laws for Energy-Optimal Horizontal Multirotor Flight
+  authors: [Ayush Patnaik, Nicolas Michel, Leonard Bauersfeld, Davide Scaramuzza, Xinfan Lin]
+  year: 2027
+  venue: IEEE Robotics and Automation Letters, vol. 12, no. 1, pp. 81-88
+  doi: 10.1109/LRA.2026.3751905
+  url: https://arxiv.org/abs/2611.04748
+  peer_review: journal
+  verification:
+    doi_resolved: true
+    metadata_matches_claim: n/a (found during follow-up search). Crossref issue Jan 2027; arXiv v1 3 Nov 2026, "Accepted to IEEE RA-L, October 2026"
+    content_source: '[abstract] arXiv abstract page; arXiv HTML returned 404; full text not read'
+    verified_on: 2026-12-01
+  dynamics_model: '[abstract] Steady-state flight equations; details NOT VERIFIED'
+  propulsion_battery_model: '[abstract] Rotor-aerodynamic equations (physics-based); battery model NOT VERIFIED'
+  optimization_formulation: '[abstract] Closed-form scaling of energy-optimal steady horizontal flight with mass, supported by numerical simulation and derivation'
+  uncertainty_treatment: NOT VERIFIED
+  experimental_platform: '[abstract] Two multirotor platforms; identities NOT VERIFIED'
+  physical_validation: '[abstract] Experimentally validated on two platforms; whether battery current was measured is NOT VERIFIED'
+  experiments_reported: '[abstract] Energy-optimal speed scales with sqrt(mass), optimal pitch is mass-independent, and optimal energy per metre is proportional to mass'
+  claimed_contributions: '[abstract] Mass-similarity scaling laws for energy-optimal cruise'
+  limitations: NOT VERIFIED
+  code_data_available: NOT VERIFIED (none stated on the abstract page)
+  relevance: high. The newest output of the seed-1 group, with experimental validation and a UZH RPG (Scaramuzza) collaboration.
+  threat_to_novelty: >-
+    C1/C2: moderate. More experimentally validated physics-based energy-optimal flight analysis
+    from the same group, at steady cruise only. C3: none evident. C4: NOT VERIFIED.
+  notes: Role is follow-up to seed 1. Read the full text to check the current-measurement method and any dataset release.
+
+- id: michel2024energyoptimal
+  title: Energy-Optimal Planning of Waypoint-Based UAV Missions - Does Minimum Distance Mean Minimum Energy?
+  authors: [Nicolas Michel, Ayush Patnaik, Zhaodan Kong, Xinfan Lin]
+  year: 2024
+  venue: 2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 10362-10369
+  doi: 10.1109/IROS58592.2024.10801888
+  url: https://arxiv.org/abs/2410.17585
+  peer_review: conference
+  verification:
+    doi_resolved: true
+    metadata_matches_claim: n/a (follow-up search)
+    content_source: '[full text] arXiv 2410.17585v1 HTML, read by an automated page reader'
+    verified_on: 2026-12-01
+  dynamics_model: '[full text] Planar rigid body (X, Z, pitch) with horizontal body drag'
+  propulsion_battery_model: '[full text] BEMT + motor/ESC + lumped electro-thermal battery model, parameterized and validated in eTransportation 2022'
+  optimization_formulation: '[full text] Exhaustive search and MILP over a lookup table of energy-optimal segment costs'
+  uncertainty_treatment: '[full text] None; wind not modelled'
+  experimental_platform: '[full text] DJI S1000+-based octorotor with battery current transducer and voltage sensor'
+  physical_validation: '[full text] Yes, measured battery energy; one 3-waypoint mission (3.92% measured vs 5.09% predicted saving)'
+  experiments_reported: '[full text] 500-5,000 simulated missions per configuration; one hardware mission; one descent test'
+  claimed_contributions: '[full text] Minimum-distance order is not minimum-energy in up to 95% of cases'
+  limitations: '[full text] No wind model; one flight-tested mission; about 13% sim-vs-flight energy gap'
+  code_data_available: NOT VERIFIED (none stated)
+  relevance: high. Conference precursor of seed 1.
+  threat_to_novelty: 'C1: moderate (relies on a measured-current-validated physics model). C2: moderate (predicted vs measured saving on hardware, n = 1 mission). C3: none. C4: none.'
+  notes: Role is the related version of seed 1.
+
+- id: michel2023energyoptimal
+  title: Energy-Optimal Unmanned Aerial Vehicles Motion Planning and Control Based on Integrated System Physical Dynamics
+  authors: [Nicolas Michel, Peng Wei, Zhaodan Kong, Xinfan Lin]
+  year: 2023
+  venue: Journal of Dynamic Systems, Measurement, and Control, vol. 145, no. 4, article 041002
+  doi: 10.1115/1.4056534
+  url: https://doi.org/10.1115/1.4056534
+  peer_review: journal
+  verification:
+    doi_resolved: true
+    metadata_matches_claim: n/a (prior work)
+    content_source: '[abstract] Crossref abstract'
+    verified_on: 2026-12-01
+  dynamics_model: '[abstract] System-level model of integrated vehicle subsystem dynamics; details NOT VERIFIED'
+  propulsion_battery_model: '[abstract] Integrated key-subsystem dynamics; details NOT VERIFIED'
+  optimization_formulation: '[abstract] Energy-consumption optimal trajectory planning plus PID trajectory following'
+  uncertainty_treatment: '[abstract] None stated; wind is present in experiments as a disturbance'
+  experimental_platform: NOT VERIFIED
+  physical_validation: '[abstract] Yes; 10.2% average energy reduction vs the baseline controller in experiments'
+  experiments_reported: '[abstract] Simulation: 10.7% average reduction over typical hover-to-hover operations; experiment: 10.2%'
+  claimed_contributions: '[abstract] Holistic, system-dynamics-coordinated energy-efficient planning and control'
+  limitations: NOT VERIFIED
+  code_data_available: NOT VERIFIED
+  relevance: high. Pre-2024 prior work that already reports simulated vs experimental energy savings.
+  threat_to_novelty: 'C2: moderate. It shows that the predicted savings (10.7%) roughly survived flight (10.2%), so C2 must add a systematic fidelity ladder and repeated-flight statistics.'
+  notes: Role is prior work of the seed-1 group (outside the 2024-2026 window, included for context).
+
+- id: michel2022modeling
+  title: Modeling and validation of electric multirotor unmanned aerial vehicle system energy dynamics
+  authors: [Nicolas Michel, Peng Wei, Zhaodan Kong, Anish Kumar Sinha, Xinfan Lin]
+  year: 2022
+  venue: eTransportation, vol. 12, article 100173
+  doi: 10.1016/j.etran.2022.100173
+  url: https://doi.org/10.1016/j.etran.2022.100173
+  peer_review: journal
+  verification:
+    doi_resolved: true
+    metadata_matches_claim: n/a (prior work)
+    content_source: Metadata only (Crossref has no abstract). Content as described in the IROS 2024 preprint.
+    verified_on: 2026-12-01
+  dynamics_model: NOT VERIFIED
+  propulsion_battery_model: '[related version: arXiv 2410.17585 description] BEMT + motor/ESC + battery electro-thermal system model; validation details NOT VERIFIED'
+  optimization_formulation: n/a (modelling paper)
+  uncertainty_treatment: NOT VERIFIED
+  experimental_platform: NOT VERIFIED
+  physical_validation: NOT VERIFIED (described as "validated" by the later preprint)
+  experiments_reported: NOT VERIFIED
+  claimed_contributions: NOT VERIFIED
+  limitations: NOT VERIFIED
+  code_data_available: NOT VERIFIED
+  relevance: high. Probably the strongest existing C1-type paper; must be read in full.
+  threat_to_novelty: 'C1: potentially high. NOT VERIFIED whether validation used held-out flights.'
+  notes: Role is prior work of the seed-1 group. Top priority to read in full.
+
+- id: patnaik2025enhancing
+  title: 'Enhancing Multirotor Drone Efficiency: Exploring Minimum Energy Consumption of Forward Flight Under Varying Payload'
+  authors: [Ayush Patnaik, Nicolas Michel, Xinfan Lin]
+  year: 2025
+  venue: AIAA SCITECH 2025 Forum
+  doi: 10.2514/6.2025-2187
+  url: https://doi.org/10.2514/6.2025-2187
+  peer_review: conference
+  verification:
+    doi_resolved: true
+    metadata_matches_claim: n/a (follow-up search)
+    content_source: Metadata only (Crossref). A search engine links it to arXiv 2501.03102, which was not read.
+    verified_on: 2026-12-01
+  dynamics_model: NOT VERIFIED
+  propulsion_battery_model: NOT VERIFIED
+  optimization_formulation: NOT VERIFIED
+  uncertainty_treatment: NOT VERIFIED
+  experimental_platform: NOT VERIFIED
+  physical_validation: NOT VERIFIED
+  experiments_reported: NOT VERIFIED
+  claimed_contributions: NOT VERIFIED
+  limitations: NOT VERIFIED
+  code_data_available: NOT VERIFIED
+  relevance: medium. Precursor to the RA-L mass-scaling paper.
+  threat_to_novelty: NOT VERIFIED
+  notes: Role is follow-up to seed 1.
+
+- id: chen2026realtime
+  title: Real-Time, Onboard, Model-based Wind Estimation and Control for Multirotor UAVs Flying in Winds
+  authors: [Baihan Chen, Xinming Han, Peng Wei, Javier González-Rocha, Zhaodan Kong]
+  year: 2026
+  venue: AIAA SCITECH 2026 Forum
+  doi: 10.2514/6.2026-0661
+  url: https://doi.org/10.2514/6.2026-0661
+  peer_review: conference
+  verification:
+    doi_resolved: true
+    metadata_matches_claim: n/a (follow-up search)
+    content_source: Metadata only (Crossref)
+    verified_on: 2026-12-01
+  dynamics_model: NOT VERIFIED
+  propulsion_battery_model: NOT VERIFIED
+  optimization_formulation: NOT VERIFIED
+  uncertainty_treatment: NOT VERIFIED
+  experimental_platform: NOT VERIFIED
+  physical_validation: NOT VERIFIED
+  experiments_reported: NOT VERIFIED
+  claimed_contributions: NOT VERIFIED
+  limitations: NOT VERIFIED
+  code_data_available: NOT VERIFIED
+  relevance: medium. Same UC Davis cluster (Kong, Wei), working on wind estimation that C3's wind-error model could use or compete with.
+  threat_to_novelty: NOT VERIFIED (could matter for C3 if it pairs wind estimation with energy-aware planning)
+  notes: Role is follow-up from the seed-1 co-authors.
+
+- id: lian2025walpa
+  title: 'WA-LPA*: An Energy-Aware Path-Planning Algorithm for UAVs in Dynamic Wind Environments'
+  authors: [Fangjia Lian, Bangjie Li, Qisong Yang, Hongwei Zhu, Desong Du]
+  year: 2025
+  venue: Drones, vol. 9, no. 12, article 850 (MDPI)
+  doi: 10.3390/drones9120850
+  url: https://www.mdpi.com/2504-446X/9/12/850
+  peer_review: journal
+  verification:
+    doi_resolved: true
+    metadata_matches_claim: n/a (follow-up search)
+    content_source: '[full text] MDPI HTML, read by an automated page reader (about 96% of the page); not re-checked by hand'
+    verified_on: 2026-12-01
+  dynamics_model: '[full text] Kinematic grid planning; rotational dynamics ignored for energy; constant ground speed'
+  propulsion_battery_model: '[full text] Analytical sum of momentum-theory induced, profile, parasite and climb power, divided by motor, ESC and propeller efficiencies, plus electronics power; airspeed |v_g - w|; "typical" DJI Mavic 3T parameters; no battery model; no calibration'
+  optimization_formulation: '[full text] LPA* with energy edge costs, a wind-alignment heuristic, a layered height strategy, and triggered global/local replanning'
+  uncertainty_treatment: '[full text] Random synthetic wind (turbulence noise, moving Rankine-type vortices); deterministic planner'
+  experimental_platform: '[full text] Simulation only (desktop PC)'
+  physical_validation: '[full text] None; flight tests listed as future work'
+  experiments_reported: '[full text] 5.9-29.4% energy improvement over wind-agnostic A*/LPA* (simulation)'
+  claimed_contributions: '[full text] Wind-coupled rotorcraft energy model; wind-aware LPA*; adaptive replanning'
+  limitations: '[full text] No obstacle safety margin; dynamic constraints not integrated; computation time'
+  code_data_available: '[full text] None (contributions "included in the article")'
+  relevance: low-medium. Shows the seed-2 group's energy model is uncalibrated momentum theory.
+  threat_to_novelty: 'none for C1-C4 (simulation only, uncalibrated model, deterministic)'
+  notes: Role is follow-up from the seed-2 group. A related ITSC 2025 paper (10.1109/ITSC60802.2025.11423582) has metadata only.
+
+- id: borbollaburillo2024design
+  title: Design and Real-Time Implementation of a Cascaded Model Predictive Control Architecture for Unmanned Aerial Vehicles
+  authors: [Patricio Borbolla-Burillo, David Sotelo, Michael Frye, Luis E. Garza-Castañón, Luis Juárez-Moreno, Carlos Sotelo]
+  year: 2024
+  venue: Mathematics, vol. 12, no. 5, article 739 (MDPI)
+  doi: 10.3390/math12050739
+  url: https://doi.org/10.3390/math12050739
+  peer_review: journal
+  verification:
+    doi_resolved: true
+    metadata_matches_claim: n/a (baseline of seed 4)
+    content_source: '[abstract] Crossref abstract'
+    verified_on: 2026-12-01
+  dynamics_model: '[abstract] Quadrotor position/orientation decomposed into two MPC schemes'
+  propulsion_battery_model: '[abstract] None mentioned'
+  optimization_formulation: '[abstract] Hierarchical cascaded MPC (translational + rotational)'
+  uncertainty_treatment: '[abstract] None mentioned; an extreme wind disturbance is used in tests'
+  experimental_platform: '[abstract] Quadrotor platform (seed 4 says Quanser QDrone 2)'
+  physical_validation: '[abstract] Real-world helicoidal and lemniscate tracking plus wind-disturbance regulation; no energy measurement mentioned'
+  experiments_reported: '[abstract] Compared against a PIV controller'
+  claimed_contributions: '[abstract] Computationally split cascaded MPC'
+  limitations: NOT VERIFIED
+  code_data_available: NOT VERIFIED
+  relevance: low. Controller baseline for seed 4.
+  threat_to_novelty: none
+  notes: Role is prior work of the seed-4 group.
